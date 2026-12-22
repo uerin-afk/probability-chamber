@@ -18,6 +18,12 @@
       --green-bg: #e6f4ea;
       --green-text: #137333;
       --accent: #1d4ed8;
+      --mof-bg: #e0f2fe;
+      --mof-text: #075985;
+      --meti-bg: #ede9fe;
+      --meti-text: #5b21b6;
+      --both-bg: #e2e8f0;
+      --both-text: #1e293b;
     }
 
     * { box-sizing: border-box; }
@@ -47,7 +53,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 24px auto;
       padding: 0 16px 48px;
     }
@@ -79,17 +85,17 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     th, td {
-      padding: 12px 14px;
+      padding: 11px 12px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: middle;
     }
     th {
       background: #f0f4f8;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #334e68;
       white-space: nowrap;
     }
@@ -102,13 +108,13 @@
     tbody tr:hover { background: #f8fafc; }
 
     .bill-title { font-weight: 700; color: var(--accent); }
-    .bill-id { display: block; font-size: 0.78rem; color: var(--muted); font-family: monospace; }
+    .bill-id { display: block; font-size: 0.76rem; color: var(--muted); font-family: monospace; }
 
     .badge {
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       white-space: nowrap;
@@ -116,6 +122,26 @@
     .badge.RED { background: var(--red-bg); color: var(--red-text); }
     .badge.YELLOW { background: var(--yellow-bg); color: var(--yellow-text); }
     .badge.GREEN { background: var(--green-bg); color: var(--green-text); }
+
+    .agency-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .agency-badge.MOF { background: var(--mof-bg); color: var(--mof-text); }
+    .agency-badge.METI { background: var(--meti-bg); color: var(--meti-text); }
+    .agency-badge.BOTH { background: var(--both-bg); color: var(--both-text); }
+
+    .source-link {
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .source-link:hover { text-decoration: underline; }
 
     .btn-back {
       display: inline-block;
@@ -133,13 +159,21 @@
       padding: 18px;
       border-bottom: 1px solid var(--border);
     }
-    .meta-box h2 { margin: 0 0 8px; font-size: 1.3rem; }
+    .meta-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .meta-box h2 { margin: 0; font-size: 1.3rem; }
     .meta-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--muted);
+      align-items: center;
     }
 
     .schools-grid {
@@ -204,14 +238,20 @@
 
 <header>
   <h1>確率の府（民間オープンアーカイブ）</h1>
-  <p>※公開法案を複数の経済・社会学派モデルで並立評価した記録です。決議権・党派性はありません。</p>
+  <p>※財務省・経済産業省などの公開データを複数の経済・社会学派モデルで並立評価した記録です。</p>
 </header>
 
 <div class="container">
   <!-- 一覧画面 -->
   <div id="list-view">
     <div class="toolbar">
-      <input type="text" id="search-input" placeholder="法案名・IDで検索..." />
+      <input type="text" id="search-input" placeholder="タイトル・ID・基準期間で検索..." />
+      <select id="agency-filter">
+        <option value="all">すべての省庁</option>
+        <option value="MOF">MOF（財務省）</option>
+        <option value="METI">METI（経産省）</option>
+        <option value="BOTH">BOTH（両省）</option>
+      </select>
       <select id="status-filter">
         <option value="all">すべてのステータス</option>
         <option value="審議中">審議中</option>
@@ -224,18 +264,21 @@
       <table>
         <thead>
           <tr>
-            <th>法案名（提出日）</th>
+            <th>項目名（ID / 提出日）</th>
+            <th class="center">省庁</th>
+            <th class="center">基準期間</th>
+            <th>出典URL</th>
             <th class="center">状態</th>
             <th class="center">財政規律</th>
             <th class="center">需要喚起</th>
             <th class="center">市場機能</th>
             <th class="center">分配持続</th>
             <th class="center">検証期限</th>
-            <th class="center">欠損データ</th>
+            <th class="center">欠損</th>
           </tr>
         </thead>
         <tbody id="bill-table-body">
-          <tr><td colspan="8" class="empty">データを読み込み中...</td></tr>
+          <tr><td colspan="11" class="empty">データを読み込み中...</td></tr>
         </tbody>
       </table>
     </div>
@@ -243,7 +286,7 @@
 
   <!-- 詳細画面 -->
   <div id="detail-view" class="hidden">
-    <button class="btn-back" onclick="showList()">← 法案一覧に戻る</button>
+    <button class="btn-back" onclick="showList()">← 一覧に戻る</button>
     <div id="detail-content"></div>
   </div>
 </div>
@@ -251,6 +294,11 @@
 <script>
   let BILLS = [];
   const SIGNAL_ICON = { RED: "🔴 RED", YELLOW: "🟡 YELLOW", GREEN: "🟢 GREEN" };
+  const AGENCY_LABEL = {
+    MOF: "MOF（財務省）",
+    METI: "METI（経産省）",
+    BOTH: "BOTH（両省）"
+  };
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -259,6 +307,16 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.toString();
+      }
+    } catch {}
+    return "";
   }
 
   function getMissingAll(bill) {
@@ -273,19 +331,35 @@
     return `<span class="badge ${safeSignal}">${SIGNAL_ICON[safeSignal]}</span>`;
   }
 
+  function renderAgencyBadge(agency) {
+    const code = ["MOF", "METI", "BOTH"].includes(agency) ? agency : "BOTH";
+    return `<span class="agency-badge ${code}">${escapeHtml(AGENCY_LABEL[code])}</span>`;
+  }
+
+  function renderSourceLink(url) {
+    const valid = safeUrl(url);
+    if (!valid) return `<span style="color:var(--muted);">-</span>`;
+    const shortLabel = valid.replace(/^https?:\/\//, "").slice(0, 32) + (valid.length > 40 ? "…" : "");
+    return `<a class="source-link" href="${escapeHtml(valid)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(shortLabel)} ↗</a>`;
+  }
+
   function renderList() {
     const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+    const agency = document.getElementById("agency-filter").value;
     const status = document.getElementById("status-filter").value;
     const tbody = document.getElementById("bill-table-body");
 
     const filtered = BILLS.filter(b => {
+      const bAgency = b.source_agency || "BOTH";
+      const matchAgency = agency === "all" || bAgency === agency;
       const matchStatus = status === "all" || b.status === status;
-      const matchText = (b.bill_title || "").toLowerCase().includes(keyword) || (b.bill_id || "").toLowerCase().includes(keyword);
-      return matchStatus && matchText;
+      const hay = [b.bill_title, b.bill_id, b.reference_period, bAgency].join(" ").toLowerCase();
+      const matchText = hay.includes(keyword);
+      return matchAgency && matchStatus && matchText;
     });
 
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" class="empty">該当する法案がありません。</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="11" class="empty">該当するデータがありません。</td></tr>`;
       return;
     }
 
@@ -302,8 +376,11 @@
         <tr onclick="showDetail('${escapeHtml(bill.bill_id)}')">
           <td>
             <span class="bill-title">${escapeHtml(bill.bill_title)}</span>
-            <span class="bill-id">${escapeHtml(bill.bill_id)} / 提出: ${escapeHtml(bill.submitted_at || "-")}</span>
+            <span class="bill-id">${escapeHtml(bill.bill_id)} / ${escapeHtml(bill.submitted_at || "-")}</span>
           </td>
+          <td class="center">${renderAgencyBadge(bill.source_agency)}</td>
+          <td class="center">${escapeHtml(bill.reference_period || "-")}</td>
+          <td>${renderSourceLink(bill.source_url)}</td>
           <td class="center">${escapeHtml(bill.status || "-")}</td>
           <td class="center">${renderBadge(byId.A_fiscal_discipline)}</td>
           <td class="center">${renderBadge(byId.B_keynesian)}</td>
@@ -321,18 +398,26 @@
     if (!bill) return;
 
     const missingAll = getMissingAll(bill);
+    const validUrl = safeUrl(bill.source_url);
 
     const html = `
       <div class="card">
         <div class="meta-box">
-          <h2>${escapeHtml(bill.bill_title)}</h2>
+          <div class="meta-title-row">
+            <h2>${escapeHtml(bill.bill_title)}</h2>
+            ${renderAgencyBadge(bill.source_agency)}
+          </div>
           <div class="meta-grid">
             <span>ID: <code>${escapeHtml(bill.bill_id)}</code></span>
-            <span>提出日: ${escapeHtml(bill.submitted_at || "-")}</span>
+            <span>基準期間: <strong>${escapeHtml(bill.reference_period || "-")}</strong></span>
+            <span>提出/公表日: ${escapeHtml(bill.submitted_at || "-")}</span>
             <span>状態: ${escapeHtml(bill.status || "-")}</span>
             <span>評価日: ${escapeHtml(bill.evaluated_at || "-")}</span>
             <span>モデル: ${escapeHtml(bill.model_name || "-")}</span>
             <span>プロンプト版: ${escapeHtml(bill.prompt_version || "-")}</span>
+            <span>出典URL: ${validUrl
+              ? `<a class="source-link" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(validUrl)} ↗</a>`
+              : "-"}</span>
           </div>
         </div>
 
@@ -362,7 +447,7 @@
       </div>
 
       <div class="card sub-box">
-        <h3>法案に足りないデータ（欠損データ一覧）</h3>
+        <h3>足りないデータ（欠損データ一覧）</h3>
         ${missingAll.length
           ? `<div class="missing-list"><ul>${missingAll.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>`
           : `<p style="color:var(--muted); margin:0;">指摘された欠損データはありません。</p>`}
@@ -417,7 +502,7 @@
     } catch (err) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8">
+          <td colspan="11">
             <div class="error-box">
               <code>data/bills.json</code> の読み込みに失敗しました（${escapeHtml(err.message)}）。<br />
               GitHub Actions が一度実行されて <code>data/bills.json</code> が生成・公開されているか確認してください。
@@ -429,6 +514,7 @@
   }
 
   document.getElementById("search-input").addEventListener("input", renderList);
+  document.getElementById("agency-filter").addEventListener("change", renderList);
   document.getElementById("status-filter").addEventListener("change", renderList);
 
   loadBills();
