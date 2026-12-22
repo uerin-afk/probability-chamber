@@ -1,0 +1,61 @@
+name: Update Probability Chamber Bills
+
+on:
+  schedule:
+    # 毎日 00:00 UTC（JST 09:00）に実行
+    - cron: "0 0 * * *"
+  workflow_dispatch: # GitHub画面から手動実行ボタンを出せる
+
+permissions:
+  contents: write # JSONのコミット用
+  pages: write    # GitHub Pagesデプロイ用
+  id-token: write # OIDC認証用
+
+concurrency:
+  group: "pages-bills-update"
+  cancel-in-progress: false
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch bills, evaluate with 4 schools, and write JSON
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-bills.mjs
+        # 未評価法案の差分抽出 → 4学派JSON生成 → data/bills.json 更新を行う想定
+
+      - name: Commit generated JSON archives
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No new bills to commit."
+          else
+            git commit -m "chore(data): add evaluated bills archive [skip ci]"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "." # index.html と data/ を公開（必要に応じて dist/ などに変更）
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
