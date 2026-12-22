@@ -13,9 +13,9 @@ const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
 const MINISTRY_SOURCES = [
   {
     agency: "MOF",
-    listUrl: "https://www.mof.go.jp/policy/budget_tax/index.html",
+    listUrl: "https://www.mof.go.jp/",
     prefix: "mof-auto",
-    keywords: ["税制", "予算", "国債", "財政", "補正", "統計"]
+    keywords: ["税制", "予算", "国債", "財政", "補正", "統計", "公債"]
   },
   {
     agency: "METI",
