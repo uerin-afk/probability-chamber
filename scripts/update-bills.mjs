@@ -4,7 +4,7 @@ import path from "node:path";
 const API_KEY = process.env.GEMINI_API_KEY;
 const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
-const QUEUE_PATH = path.join(DATA_DIR, "queue.json"); // 評価したい法案メモを入れるファイル
+const QUEUE_PATH = path.join(DATA_DIR, "queue.json");
 const MODEL_NAME = "gemini-3.5-flash-lite";
 const PROMPT_VERSION = "v1.0";
 
@@ -23,6 +23,8 @@ const SYSTEM_PROMPT = `
 4. signal は必ず "RED" / "YELLOW" / "GREEN" のいずれかにすること。
 5. falsification_condition（反証条件）と time_horizon_years（整数）を必ず入れること。
 `.trim();
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function ensureDirs() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -61,6 +63,28 @@ function validateEvaluation(obj) {
     if (typeof s.time_horizon_years !== "number") throw new Error(`Invalid time_horizon_years for ${id}`);
     if (!s.falsification_condition) throw new Error(`Missing falsification_condition for ${id}`);
   });
+}
+
+async function fetchWithRetry(url, options, maxRetries = 3) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    const res = await fetch(url, options);
+
+    if (res.ok) {
+      return res;
+    }
+
+    const errText = await res.text();
+    const isRetryable = res.status === 503 || res.status === 429 || res.status >= 500;
+
+    if (isRetryable && attempt < maxRetries) {
+      const waitMs = attempt * 5000; // 1回目は5秒、2回目は10秒待機
+      console.warn(`Gemini API error (${res.status}). Retrying in ${waitMs / 1000}s... (attempt ${attempt}/${maxRetries})`);
+      await sleep(waitMs);
+      continue;
+    }
+
+    throw new Error(`Gemini API error (${res.status}): ${errText}`);
+  }
 }
 
 async function evaluateBillWithGemini(bill) {
@@ -104,7 +128,7 @@ ${SYSTEM_PROMPT}
 - 概要・メモ: ${bill.summary_note}
 `.trim();
 
-  const res = await fetch(endpoint, {
+  const res = await fetchWithRetry(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -115,11 +139,6 @@ ${SYSTEM_PROMPT}
       }
     })
   });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API error (${res.status}): ${errText}`);
-  }
 
   const data = await res.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
