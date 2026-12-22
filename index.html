@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>確率の府（民間オープンアーカイブ・試作版）</title>
+  <title>確率の府（民間オープンアーカイブ）</title>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -191,12 +191,19 @@
 
     .hidden { display: none; }
     .empty { text-align: center; padding: 30px; color: var(--muted); }
+    .error-box {
+      background: var(--red-bg);
+      color: var(--red-text);
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>確率の府（民間オープンアーカイブ・試作版）</h1>
+  <h1>確率の府（民間オープンアーカイブ）</h1>
   <p>※公開法案を複数の経済・社会学派モデルで並立評価した記録です。決議権・党派性はありません。</p>
 </header>
 
@@ -227,7 +234,9 @@
             <th class="center">欠損データ</th>
           </tr>
         </thead>
-        <tbody id="bill-table-body"></tbody>
+        <tbody id="bill-table-body">
+          <tr><td colspan="8" class="empty">データを読み込み中...</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
@@ -240,262 +249,28 @@
 </div>
 
 <script>
-  // ▼ ここを増やす・書き換えるだけで法案が追加されます ▼
-  const BILLS = [
-    {
-      bill_id: "2026-shugiin-003",
-      bill_title: "消費税減税法案（時限的・税率引き下げ）",
-      submitted_at: "2026-12-01",
-      status: "審議中",
-      evaluated_at: "2026-12-23",
-      model_name: "gemini-2.5-pro",
-      prompt_version: "v1.0",
-      schools: [
-        {
-          school_id: "A_fiscal_discipline",
-          school_name: "財政規律重視派",
-          signal: "RED",
-          summary: "安定財源を欠く減税は国債増発と社会保障財源の毀損を招き、金利上昇リスクを高める。",
-          key_assumptions: [
-            "代替財源（他税目の増税や歳出削減）が明記されていない",
-            "減税による税収自然増だけでは減収分を埋められない"
-          ],
-          expected_effects: [
-            "短期的な家計の税負担軽減（方向性: プラス）"
-          ],
-          side_effects_and_risks: [
-            "長期金利の上昇による国債利払い費の増大",
-            "「時限措置」が常態化し、元の税率に戻せなくなる政治リスク",
-            "財政信認の低下を通じた円安・輸入物価の上昇"
-          ],
-          missing_data: [
-            "減税幅に応じた年間減収額の政府公式試算",
-            "社会保障財源の不足分を補う具体的な代替財源リスト"
-          ],
-          time_horizon_years: 2,
-          check_indicators: [
-            "消費税収の減少額（前年度比）",
-            "10年国債利回り",
-            "基礎的財政収支（PB）"
-          ],
-          falsification_condition: "施行後2年以内に、他の税収（所得税・法人税等）の自然増だけで減収分が完全に相殺され、長期金利・PBが悪化しなかった場合、この警告（RED）は外れとする。"
-        },
-        {
-          school_id: "B_keynesian",
-          school_name: "需要喚起重視派",
-          signal: "GREEN",
-          summary: "全世帯に即効性のある可処分所得増をもたらし、個人消費と景気を直接押し上げる。",
-          key_assumptions: [
-            "事業者が減税分を販売価格に適切に反映（値下げ）する",
-            "供給制約が限定的で、消費増がそのまま実質GDPを押し上げる"
-          ],
-          expected_effects: [
-            "実質個人消費の拡大（方向性: プラス）",
-            "デフレマインドの払拭と実質賃金の押し上げ効果"
-          ],
-          side_effects_and_risks: [
-            "時限措置の終了直前に駆け込み需要と反動減が発生する",
-            "一部が貯蓄に回り、想定より消費に回らない可能性"
-          ],
-          missing_data: [
-            "価格転嫁（値下げ）の想定反映率"
-          ],
-          time_horizon_years: 2,
-          check_indicators: [
-            "実質個人消費（GDP統計）",
-            "消費者物価指数（食料・日用品）",
-            "家計の消費性向"
-          ],
-          falsification_condition: "施行後2年間の実質個人消費が横ばいまたはマイナスとなり、景気下支え効果が確認できない場合、この評価（GREEN）は外れとする。"
-        },
-        {
-          school_id: "C_market_reform",
-          school_name: "市場機能重視派",
-          signal: "YELLOW",
-          summary: "税率変更に伴うシステム改修や値札変更の事務コストが大きく、市場の摩擦を増やす。",
-          key_assumptions: [
-            "複数税率（標準税率・軽減税率）の複雑さが維持または拡大する"
-          ],
-          expected_effects: [
-            "消費の価格歪みが一時的に緩和される可能性"
-          ],
-          side_effects_and_risks: [
-            "POSレジ改修・経理処理・値付け変更にかかる膨大な民間事務コスト",
-            "値下げしない事業者（益税化・便乗維持）との不公平感",
-            "「減税前」の買い控えによる一時的な需要蒸発"
-          ],
-          missing_data: [
-            "中小事業者のシステム改修・事務負担コストの総額推計"
-          ],
-          time_horizon_years: 2,
-          check_indicators: [
-            "小売・飲食業の価格転嫁率調査",
-            "インボイス・税率変更に関する中小企業の事務負担調査"
-          ],
-          falsification_condition: "民間の事務負担が軽微であり、かつ大部分の品目で速やかに減税分が価格へ反映された場合、この懸念（YELLOW）は過剰だったとする。"
-        },
-        {
-          school_id: "D_distribution",
-          school_name: "分配・社会保障派",
-          signal: "YELLOW",
-          summary: "逆進性の緩和には効くが、高額消費者ほど減税額が大きくなるため分配効率は低い。",
-          key_assumptions: [
-            "社会保障の現物給付・現金給付の削減が伴わない"
-          ],
-          expected_effects: [
-            "低所得世帯の生活費負担の軽減（方向性: プラス）"
-          ],
-          side_effects_and_risks: [
-            "高所得者ほど絶対額として大きな減税メリットを受ける",
-            "将来的な社会保障サービス（医療・介護・年金）の縮小圧力"
-          ],
-          missing_data: [
-            "所得階層別の1世帯あたり減税メリット額の試算表"
-          ],
-          time_horizon_years: 2,
-          check_indicators: [
-            "所得階層別の家計負担率（消費税負担割合）",
-            "低所得世帯のエンゲル係数"
-          ],
-          falsification_condition: "減税後も社会保障給付が削られず、かつ低所得層の生活苦指標が明確に改善した場合は、効率性への懸念を外れとする。"
-        }
-      ]
-    },
-
-    {
-      bill_id: "2026-shugiin-001",
-      bill_title: "子育て世帯向け暫定給付金・拡充改正案（サンプル）",
-      submitted_at: "2026-10-15",
-      status: "審議中",
-      evaluated_at: "2026-12-23",
-      model_name: "gemini-2.5-pro",
-      prompt_version: "v1.0",
-      schools: [
-        {
-          school_id: "A_fiscal_discipline",
-          school_name: "財政規律重視派",
-          signal: "RED",
-          summary: "恒久財源の明記がなく、金利上昇局面での利払い費増大リスクが高い。",
-          key_assumptions: ["長期金利が緩やかに上昇する", "歳出削減の代替措置が実行されない"],
-          expected_effects: ["対象世帯の可処分所得を短期的に下支え（方向性: プラス）"],
-          side_effects_and_risks: ["国債発行額の増加による財政信認低下リスク", "他政策への財源圧迫"],
-          missing_data: ["施行後5年間の所要財源の正確な推計値"],
-          time_horizon_years: 3,
-          check_indicators: ["基礎的財政収支（PB）", "10年債利回り", "予算対比の実支出額"],
-          falsification_condition: "3年以内に税収自然増で支出増が相殺され、PBが悪化しない場合は警戒評価を外れとする。"
-        },
-        {
-          school_id: "B_keynesian",
-          school_name: "需要喚起重視派",
-          signal: "GREEN",
-          summary: "限界消費性向の高い層への直接給付であり、短期的な消費下支え効果が期待できる。",
-          key_assumptions: ["家計の貯蓄率上昇が限定的である", "供給制約による過熱インフレが起きない"],
-          expected_effects: ["個人消費と地域経済の短期的な押し上げ（方向性: プラス）"],
-          side_effects_and_risks: ["給付終了後の反動減", "一部が貯蓄に回る可能性"],
-          missing_data: ["対象世帯の所得分布データ"],
-          time_horizon_years: 2,
-          check_indicators: ["実質個人消費", "子育て世帯の家計消費支出"],
-          falsification_condition: "給付実施後1〜2年の実質個人消費が前年割れを続けた場合、有効評価を外れとする。"
-        },
-        {
-          school_id: "C_market_reform",
-          school_name: "市場機能重視派",
-          signal: "YELLOW",
-          summary: "直接給付自体は市場の価格形成を壊しにくいが、所得制限の設計次第で就労調整を招く。",
-          key_assumptions: ["所得制限の崖（急減点）が存在する"],
-          expected_effects: ["民間サービス需要の緩やかな維持"],
-          side_effects_and_risks: ["境界線付近での労働時間抑制（就労調整）"],
-          missing_data: ["所得制限付近の対象者数推計"],
-          time_horizon_years: 3,
-          check_indicators: ["共働き世帯の平均労働時間", "境界所得層の就業率"],
-          falsification_condition: "施行後に境界所得層の就労調整が確認されない場合、この懸念は外れとする。"
-        },
-        {
-          school_id: "D_distribution",
-          school_name: "分配・社会保障派",
-          signal: "GREEN",
-          summary: "子育て世帯の現金負担を即座に緩和し、低所得層の貧困率改善に寄与する。",
-          key_assumptions: ["申請手続きが複雑でなく捕捉率が高い"],
-          expected_effects: ["子どもの相対的貧困率の改善（方向性: 改善）"],
-          side_effects_and_risks: ["非該当の単身低所得層との不公平感"],
-          missing_data: ["申請漏れ想定率（予想捕捉率）"],
-          time_horizon_years: 3,
-          check_indicators: ["子どもの相対的貧困率", "給付金の実際の申請・支給率"],
-          falsification_condition: "3年後の子どもの貧困率が横ばいまたは悪化した場合は評価を外れとする。"
-        }
-      ]
-    },
-    {
-      bill_id: "2026-shugiin-002",
-      bill_title: "特定業種における参入規制緩和法案（サンプル）",
-      submitted_at: "2026-11-02",
-      status: "成立済",
-      evaluated_at: "2026-12-23",
-      model_name: "gemini-2.5-pro",
-      prompt_version: "v1.0",
-      schools: [
-        {
-          school_id: "A_fiscal_discipline",
-          school_name: "財政規律重視派",
-          signal: "GREEN",
-          summary: "追加の恒久歳出を伴わず、民間投資の促進による税収増が期待できる。",
-          key_assumptions: ["規制緩和に伴う新たな監督コストが増大しない"],
-          expected_effects: ["財政負担ゼロでの経済活性化"],
-          side_effects_and_risks: ["事故・トラブル時の事後救済コスト"],
-          missing_data: [],
-          time_horizon_years: 5,
-          check_indicators: ["関連業種の法人税収", "監督官庁の予算推移"],
-          falsification_condition: "事後対応の公費負担が税収増を上回った場合は外れとする。"
-        },
-        {
-          school_id: "B_keynesian",
-          school_name: "需要喚起重視派",
-          signal: "YELLOW",
-          summary: "投資機会は増えるが、既存事業者の賃下げ圧力や雇用縮小と相殺される可能性がある。",
-          key_assumptions: ["需要全体のパイがすぐには拡大しない"],
-          expected_effects: ["新規設備投資の増加"],
-          side_effects_and_risks: ["価格競争による実質賃金の下押し"],
-          missing_data: ["対象業種の労働分配率データ"],
-          time_horizon_years: 3,
-          check_indicators: ["業種別の設備投資額", "平均実質賃金"],
-          falsification_condition: "投資と賃金の両方が明確に上昇した場合は懸念を外れとする。"
-        },
-        {
-          school_id: "C_market_reform",
-          school_name: "市場機能重視派",
-          signal: "GREEN",
-          summary: "新規参入の障壁が下がり、生産性向上と消費者価格の低下につながる。",
-          key_assumptions: ["既存勢力による実質的な排除が行われない"],
-          expected_effects: ["新規参入企業数の増加", "サービス価格の適正化"],
-          side_effects_and_risks: ["非効率事業者の退出に伴う一時的摩擦"],
-          missing_data: [],
-          time_horizon_years: 3,
-          check_indicators: ["新規参入数", "消費者物価指数（対象品目）"],
-          falsification_condition: "3年以内に新規参入がほとんど増えない場合は評価を外れとする。"
-        },
-        {
-          school_id: "D_distribution",
-          school_name: "分配・社会保障派",
-          signal: "RED",
-          summary: "過疎地や弱者向けのサービス維持義務が弱まり、地域間格差が拡大する懸念がある。",
-          key_assumptions: ["不採算エリアからの撤退が自由になる"],
-          expected_effects: ["都市部での利便性向上"],
-          side_effects_and_risks: ["地方・低所得層でのサービス難民化"],
-          missing_data: ["不採算地域の利用者数と代替手段の有無"],
-          time_horizon_years: 3,
-          check_indicators: ["地方部の事業者撤退数", "地域別サービス利用コスト"],
-          falsification_condition: "地方部のサービス維持率が悪化しない場合は警告を外れとする。"
-        }
-      ]
-    }
-  ];
-
+  let BILLS = [];
   const SIGNAL_ICON = { RED: "🔴 RED", YELLOW: "🟡 YELLOW", GREEN: "🟢 GREEN" };
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function getMissingAll(bill) {
     const set = new Set();
-    bill.schools.forEach(s => s.missing_data.forEach(m => set.add(m)));
+    (bill.schools || []).forEach(s => (s.missing_data || []).forEach(m => set.add(m)));
     return Array.from(set);
+  }
+
+  function renderBadge(signal) {
+    const safeSignal = ["RED", "YELLOW", "GREEN"].includes(signal) ? signal : "";
+    if (!safeSignal) return `<span>-</span>`;
+    return `<span class="badge ${safeSignal}">${SIGNAL_ICON[safeSignal]}</span>`;
   }
 
   function renderList() {
@@ -505,7 +280,7 @@
 
     const filtered = BILLS.filter(b => {
       const matchStatus = status === "all" || b.status === status;
-      const matchText = b.bill_title.toLowerCase().includes(keyword) || b.bill_id.toLowerCase().includes(keyword);
+      const matchText = (b.bill_title || "").toLowerCase().includes(keyword) || (b.bill_id || "").toLowerCase().includes(keyword);
       return matchStatus && matchText;
     });
 
@@ -516,23 +291,25 @@
 
     tbody.innerHTML = filtered.map(bill => {
       const byId = {};
-      bill.schools.forEach(s => byId[s.school_id] = s.signal);
-      const minHorizon = Math.min(...bill.schools.map(s => s.time_horizon_years));
-      const baseYear = parseInt(bill.evaluated_at.slice(0, 4), 10);
+      (bill.schools || []).forEach(s => byId[s.school_id] = s.signal);
+      const horizons = (bill.schools || []).map(s => Number(s.time_horizon_years) || 0).filter(n => n > 0);
+      const minHorizon = horizons.length ? Math.min(...horizons) : 0;
+      const baseYear = parseInt((bill.evaluated_at || "").slice(0, 4), 10);
+      const horizonLabel = (baseYear && minHorizon) ? `${baseYear + minHorizon}年〜` : "-";
       const missingCount = getMissingAll(bill).length;
 
       return `
-        <tr onclick="showDetail('${bill.bill_id}')">
+        <tr onclick="showDetail('${escapeHtml(bill.bill_id)}')">
           <td>
-            <span class="bill-title">${bill.bill_title}</span>
-            <span class="bill-id">${bill.bill_id} / 提出: ${bill.submitted_at}</span>
+            <span class="bill-title">${escapeHtml(bill.bill_title)}</span>
+            <span class="bill-id">${escapeHtml(bill.bill_id)} / 提出: ${escapeHtml(bill.submitted_at || "-")}</span>
           </td>
-          <td class="center">${bill.status}</td>
-          <td class="center"><span class="badge ${byId.A_fiscal_discipline}">${SIGNAL_ICON[byId.A_fiscal_discipline]}</span></td>
-          <td class="center"><span class="badge ${byId.B_keynesian}">${SIGNAL_ICON[byId.B_keynesian]}</span></td>
-          <td class="center"><span class="badge ${byId.C_market_reform}">${SIGNAL_ICON[byId.C_market_reform]}</span></td>
-          <td class="center"><span class="badge ${byId.D_distribution}">${SIGNAL_ICON[byId.D_distribution]}</span></td>
-          <td class="center">${baseYear + minHorizon}年〜</td>
+          <td class="center">${escapeHtml(bill.status || "-")}</td>
+          <td class="center">${renderBadge(byId.A_fiscal_discipline)}</td>
+          <td class="center">${renderBadge(byId.B_keynesian)}</td>
+          <td class="center">${renderBadge(byId.C_market_reform)}</td>
+          <td class="center">${renderBadge(byId.D_distribution)}</td>
+          <td class="center">${horizonLabel}</td>
           <td class="center">${missingCount}件</td>
         </tr>
       `;
@@ -548,36 +325,36 @@
     const html = `
       <div class="card">
         <div class="meta-box">
-          <h2>${bill.bill_title}</h2>
+          <h2>${escapeHtml(bill.bill_title)}</h2>
           <div class="meta-grid">
-            <span>ID: <code>${bill.bill_id}</code></span>
-            <span>提出日: ${bill.submitted_at}</span>
-            <span>状態: ${bill.status}</span>
-            <span>評価日: ${bill.evaluated_at}</span>
-            <span>モデル: ${bill.model_name}</span>
-            <span>プロンプト版: ${bill.prompt_version}</span>
+            <span>ID: <code>${escapeHtml(bill.bill_id)}</code></span>
+            <span>提出日: ${escapeHtml(bill.submitted_at || "-")}</span>
+            <span>状態: ${escapeHtml(bill.status || "-")}</span>
+            <span>評価日: ${escapeHtml(bill.evaluated_at || "-")}</span>
+            <span>モデル: ${escapeHtml(bill.model_name || "-")}</span>
+            <span>プロンプト版: ${escapeHtml(bill.prompt_version || "-")}</span>
           </div>
         </div>
 
         <div class="schools-grid">
-          ${bill.schools.map(s => `
+          ${(bill.schools || []).map(s => `
             <div class="school-card">
               <div class="school-header">
-                <span class="school-name">${s.school_name}</span>
-                <span class="badge ${s.signal}">${SIGNAL_ICON[s.signal]}</span>
+                <span class="school-name">${escapeHtml(s.school_name)}</span>
+                ${renderBadge(s.signal)}
               </div>
-              <div class="summary">${s.summary}</div>
+              <div class="summary">${escapeHtml(s.summary)}</div>
               <div>
                 <div class="section-label">前提条件</div>
-                <ul>${s.key_assumptions.map(x => `<li>${x}</li>`).join("")}</ul>
+                <ul>${(s.key_assumptions || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
               </div>
               <div>
                 <div class="section-label">期待効果</div>
-                <ul>${s.expected_effects.map(x => `<li>${x}</li>`).join("")}</ul>
+                <ul>${(s.expected_effects || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
               </div>
               <div>
                 <div class="section-label">副作用・リスク</div>
-                <ul>${s.side_effects_and_risks.map(x => `<li>${x}</li>`).join("")}</ul>
+                <ul>${(s.side_effects_and_risks || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
               </div>
             </div>
           `).join("")}
@@ -587,7 +364,7 @@
       <div class="card sub-box">
         <h3>法案に足りないデータ（欠損データ一覧）</h3>
         ${missingAll.length
-          ? `<div class="missing-list"><ul>${missingAll.map(m => `<li>${m}</li>`).join("")}</ul></div>`
+          ? `<div class="missing-list"><ul>${missingAll.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>`
           : `<p style="color:var(--muted); margin:0;">指摘された欠損データはありません。</p>`}
       </div>
 
@@ -603,12 +380,12 @@
             </tr>
           </thead>
           <tbody>
-            ${bill.schools.map(s => `
+            ${(bill.schools || []).map(s => `
               <tr>
-                <td><strong>${s.school_name}</strong></td>
-                <td class="center">${s.time_horizon_years}年後</td>
-                <td>${s.check_indicators.join(" / ")}</td>
-                <td>${s.falsification_condition}</td>
+                <td><strong>${escapeHtml(s.school_name)}</strong></td>
+                <td class="center">${escapeHtml(s.time_horizon_years)}年後</td>
+                <td>${(s.check_indicators || []).map(escapeHtml).join(" / ")}</td>
+                <td>${escapeHtml(s.falsification_condition)}</td>
               </tr>
             `).join("")}
           </tbody>
@@ -627,10 +404,34 @@
     document.getElementById("list-view").classList.remove("hidden");
   }
 
+  async function loadBills() {
+    const tbody = document.getElementById("bill-table-body");
+    try {
+      const res = await fetch(`./data/bills.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      BILLS = Array.isArray(data) ? data : [];
+      renderList();
+    } catch (err) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8">
+            <div class="error-box">
+              <code>data/bills.json</code> の読み込みに失敗しました（${escapeHtml(err.message)}）。<br />
+              GitHub Actions が一度実行されて <code>data/bills.json</code> が生成・公開されているか確認してください。
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+  }
+
   document.getElementById("search-input").addEventListener("input", renderList);
   document.getElementById("status-filter").addEventListener("change", renderList);
 
-  renderList();
+  loadBills();
 </script>
 </body>
 </html>
