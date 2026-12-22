@@ -5,7 +5,7 @@ const API_KEY = process.env.GEMINI_API_KEY;
 const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
 const QUEUE_PATH = path.join(DATA_DIR, "queue.json"); // 評価したい法案メモを入れるファイル
-const MODEL_NAME = "gemini-2.5-flash";
+const MODEL_NAME = "gemini-3.5-flash-lite";
 const PROMPT_VERSION = "v1.0";
 
 const SYSTEM_PROMPT = `
