@@ -28,9 +28,6 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
-
       - name: Fetch bills, evaluate with 4 schools, and write JSON
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
