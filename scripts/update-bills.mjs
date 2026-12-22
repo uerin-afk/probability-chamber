@@ -6,15 +6,17 @@ const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
 const QUEUE_PATH = path.join(DATA_DIR, "queue.json");
 const MODEL_NAME = "gemini-3.5-flash-lite";
-const PROMPT_VERSION = "v1.0";
+const PROMPT_VERSION = "v2.0-ministry";
+
+const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
 
 const SYSTEM_PROMPT = `
 あなたは「確率の府（民間オープンアーカイブ）」のデータ生成エンジンです。
-以下の法案情報を読み、指定されたJSON形式のみを出力してください。Markdownのコードブロックや前置き・解説は不要です。
+国会法案ではなく、財務省（MOF）または経済産業省（METI）の公開データ（URLから取得した抜粋・基準年月・メモ）を起点に、制度・財源・実体経済の観点のみで4学派並立評価のJSONを出力してください。
 
 【厳守ルール】
-1. 歴史的・文化的・道徳的評価は除外し、経済・社会データ／制度設計の観点のみで評価すること。
-2. 入力にない具体的な数値（例：「破綻確率68%」など）を捏造しないこと。不明な点は定性的方向性または missing_data に入れること。
+1. 歴史的・文化的・道徳的・政治的メンツの評価は除外すること。
+2. 入力にない具体的な数値（例：「破綻確率68%」「GDP+1.2%」など）を捏造しないこと。不明な点は定性的方向性または missing_data に回すこと。
 3. schools は必ず以下の4つをこの順番・IDで含めること：
    - A_fiscal_discipline（財政規律重視派）
    - B_keynesian（需要喚起重視派）
@@ -22,9 +24,42 @@ const SYSTEM_PROMPT = `
    - D_distribution（分配・社会保障派）
 4. signal は必ず "RED" / "YELLOW" / "GREEN" のいずれかにすること。
 5. falsification_condition（反証条件）と time_horizon_years（整数）を必ず入れること。
+6. source_agency は "MOF" / "METI" / "BOTH" のいずれかにすること。
 `.trim();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function stripHtmlToText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function fetchSourceExcerpt(sourceUrl) {
+  if (!sourceUrl) return "";
+  try {
+    const res = await fetch(sourceUrl, {
+      headers: { "User-Agent": "ProbabilityChamberBot/2.0 (+GitHub Actions)" },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) {
+      return `[URL取得失敗: HTTP ${res.status}]`;
+    }
+    const contentType = res.headers.get("content-type") || "";
+    const raw = await res.text();
+    const text = contentType.includes("html") ? stripHtmlToText(raw) : raw.replace(/\s+/g, " ").trim();
+    return text.slice(0, 4000);
+  } catch (err) {
+    return `[URL取得エラー: ${err.message}]`;
+  }
+}
 
 function ensureDirs() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -34,11 +69,24 @@ function ensureDirs() {
   if (!fs.existsSync(QUEUE_PATH)) {
     const sampleQueue = [
       {
-        bill_id: "2026-shugiin-003",
-        bill_title: "消費税減税法案（時限的・税率引き下げ）",
+        bill_id: "2026-mof-001",
+        bill_title: "税収・国債発行・財政収支の公表データ評価",
+        source_agency: "MOF",
+        source_url: "https://www.mof.go.jp/",
+        reference_period: "2026年度",
         submitted_at: "2026-12-01",
         status: "審議中",
-        summary_note: "食料品等の消費税率を時限的に引き下げる法案。年間減収額の公式試算や代替財源の詳細は審議中。"
+        summary_note: "財務省公表の予算・税収・公債金関連資料を起点とした財政持続性メモ。未確定の補正・代替財源は要確認。"
+      },
+      {
+        bill_id: "2026-meti-001",
+        bill_title: "鉱工業生産・投資・産業政策の公表データ評価",
+        source_agency: "METI",
+        source_url: "https://www.meti.go.jp/",
+        reference_period: "2026年Q4",
+        submitted_at: "2026-12-01",
+        status: "審議中",
+        summary_note: "経産省公表の産業動向・設備投資・エネルギー関連資料を起点とした供給力評価メモ。"
       }
     ];
     fs.writeFileSync(QUEUE_PATH, JSON.stringify(sampleQueue, null, 2) + "\n", "utf8");
@@ -68,38 +116,37 @@ function validateEvaluation(obj) {
 async function fetchWithRetry(url, options, maxRetries = 3) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     const res = await fetch(url, options);
-
-    if (res.ok) {
-      return res;
-    }
+    if (res.ok) return res;
 
     const errText = await res.text();
     const isRetryable = res.status === 503 || res.status === 429 || res.status >= 500;
-
     if (isRetryable && attempt < maxRetries) {
-      const waitMs = attempt * 5000; // 1回目は5秒、2回目は10秒待機
-      console.warn(`Gemini API error (${res.status}). Retrying in ${waitMs / 1000}s... (attempt ${attempt}/${maxRetries})`);
+      const waitMs = attempt * 5000;
+      console.warn(`Gemini API error (${res.status}). Retrying in ${waitMs / 1000}s... (${attempt}/${maxRetries})`);
       await sleep(waitMs);
       continue;
     }
-
     throw new Error(`Gemini API error (${res.status}): ${errText}`);
   }
 }
 
-async function evaluateBillWithGemini(bill) {
+async function evaluateItemWithGemini(item, excerpt) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`;
   const today = new Date().toISOString().slice(0, 10);
+  const agency = ALLOWED_AGENCIES.has(item.source_agency) ? item.source_agency : "BOTH";
 
   const userPrompt = `
 ${SYSTEM_PROMPT}
 
 【出力JSONスキーマ】
 {
-  "bill_id": "${bill.bill_id}",
-  "bill_title": "${bill.bill_title}",
-  "submitted_at": "${bill.submitted_at}",
-  "status": "${bill.status}",
+  "bill_id": "${item.bill_id}",
+  "bill_title": "${item.bill_title}",
+  "source_agency": "${agency}",
+  "source_url": "${item.source_url || ""}",
+  "reference_period": "${item.reference_period || ""}",
+  "submitted_at": "${item.submitted_at || today}",
+  "status": "${item.status || "審議中"}",
   "evaluated_at": "${today}",
   "model_name": "${MODEL_NAME}",
   "prompt_version": "${PROMPT_VERSION}",
@@ -120,12 +167,16 @@ ${SYSTEM_PROMPT}
   ]
 }
 
-【法案情報】
-- 法案ID: ${bill.bill_id}
-- 法案名: ${bill.bill_title}
-- 提出日: ${bill.submitted_at}
-- ステータス: ${bill.status}
-- 概要・メモ: ${bill.summary_note}
+【省庁データ入力】
+- ID: ${item.bill_id}
+- タイトル: ${item.bill_title}
+- 所管省庁: ${agency}
+- 基準期間: ${item.reference_period || "未指定"}
+- 出典URL: ${item.source_url || "なし"}
+- 提出/公表日: ${item.submitted_at || today}
+- ステータス: ${item.status || "審議中"}
+- 補足メモ: ${item.summary_note || ""}
+- 取得抜粋（最大4000文字）: ${excerpt || "なし"}
 `.trim();
 
   const res = await fetchWithRetry(endpoint, {
@@ -145,6 +196,9 @@ ${SYSTEM_PROMPT}
   if (!rawText) throw new Error("Empty response from Gemini API");
 
   const parsed = JSON.parse(rawText);
+  parsed.source_agency = agency;
+  parsed.source_url = item.source_url || parsed.source_url || "";
+  parsed.reference_period = item.reference_period || parsed.reference_period || "";
   validateEvaluation(parsed);
   return parsed;
 }
@@ -160,30 +214,36 @@ async function main() {
   const existingIds = new Set(existingBills.map((b) => b.bill_id));
   const queue = JSON.parse(fs.readFileSync(QUEUE_PATH, "utf8"));
 
-  const targets = queue.filter((b) => !existingIds.has(b.bill_id));
+  const targets = queue.filter((item) => !existingIds.has(item.bill_id));
   if (targets.length === 0) {
-    console.log("No new bills to evaluate.");
+    console.log("No new ministry items to evaluate.");
     return;
   }
 
-  for (const bill of targets) {
-    console.log(`Evaluating ${bill.bill_id}: ${bill.bill_title}`);
-    const evaluated = await evaluateBillWithGemini(bill);
+  for (const item of targets) {
+    console.log(`Evaluating ${item.bill_id} (${item.source_agency}): ${item.bill_title}`);
+    const excerpt = await fetchSourceExcerpt(item.source_url);
+    const evaluated = await evaluateItemWithGemini(item, excerpt);
 
-    const billDir = path.join(DATA_DIR, bill.bill_id);
-    fs.mkdirSync(billDir, { recursive: true });
+    const itemDir = path.join(DATA_DIR, item.bill_id);
+    fs.mkdirSync(itemDir, { recursive: true });
     fs.writeFileSync(
-      path.join(billDir, "evaluation.json"),
+      path.join(itemDir, "excerpt.txt"),
+      (excerpt || "(no excerpt)") + "\n",
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(itemDir, "evaluation.json"),
       JSON.stringify(evaluated, null, 2) + "\n",
       "utf8"
     );
 
     existingBills.push(evaluated);
-    existingIds.add(bill.bill_id);
+    existingIds.add(item.bill_id);
   }
 
   fs.writeFileSync(BILLS_JSON_PATH, JSON.stringify(existingBills, null, 2) + "\n", "utf8");
-  console.log(`Saved ${targets.length} new evaluated bill(s).`);
+  console.log(`Saved ${targets.length} new evaluated ministry item(s).`);
 }
 
 main().catch((err) => {
