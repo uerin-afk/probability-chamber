@@ -1,0 +1,110 @@
+{
+  "bill_id": "2026-meti-auto-20261222-1-aHR0cHM6",
+  "bill_title": "経済産業省生産動態統計 時系列表(61ヶ月)",
+  "source_agency": "METI",
+  "source_url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html#menu2",
+  "reference_period": "2026-12",
+  "submitted_at": "2026-12-22",
+  "status": "審議中",
+  "evaluated_at": "2026-12-22",
+  "model_name": "gemini-3.5-flash-lite",
+  "prompt_version": "v2.1-ministry-auto",
+  "schools": [
+    {
+      "school_id": "A_fiscal_discipline",
+      "school_name": "財政規律重視派",
+      "signal": "YELLOW",
+      "summary": "実体経済の生産動向を把握し、補助金や財政支出の効果を検証する基礎データとして統計の正確性と継続的維持を重視する。",
+      "key_assumptions": [
+        "統計データに基づく正確なマクロ経済および産業構造の把握が不可欠である"
+      ],
+      "expected_effects": [
+        "財政資金が投入される産業分野の生産効率や実態把握の精度向上"
+      ],
+      "side_effects_and_risks": [
+        "統計収集にかかる事務負担およびコストの発生"
+      ],
+      "missing_data": [
+        "当該生産動態統計に対応する具体的な財政支出の費用対効果分析データ"
+      ],
+      "time_horizon_years": 1,
+      "check_indicators": [
+        "鉱工業生産指数の推移",
+        "統計データに基づく政策検証件数"
+      ],
+      "falsification_condition": "統計データの整備が財政支出の効率化や規律維持に一切寄与しないことが実証された場合"
+    },
+    {
+      "school_id": "B_keynesian",
+      "school_name": "需要喚起重視派",
+      "signal": "GREEN",
+      "summary": "生産動態統計の時系列データを通じて鉱工業生産や製造業の景気循環を把握し、適切な需要喚起策や景気刺激策のタイミングを判断する。",
+      "key_assumptions": [
+        "生産動向の正確なモニタリングが機動的な財政・金融政策による有効需要の創出に資する"
+      ],
+      "expected_effects": [
+        "景気減速局面における迅速な経済対策および需要喚起策の立案"
+      ],
+      "side_effects_and_risks": [
+        "速報値と確報値の乖離による政策判断の遅れや誤認の可能性"
+      ],
+      "missing_data": [
+        "各産業部門別の詳細な乗数効果の推計値"
+      ],
+      "time_horizon_years": 1,
+      "check_indicators": [
+        "前月比・前年同月比の生産指数",
+        "製造業の設備稼働率"
+      ],
+      "falsification_condition": "生産統計の動向と実際のマクロ経済の需要変動との相関が完全に失われた場合"
+    },
+    {
+      "school_id": "C_market_reform",
+      "school_name": "市場機能重視派",
+      "signal": "YELLOW",
+      "summary": "産業活動の正確な統計公表は民間企業および投資家の意思決定コストを下げ、市場における資源配分の効率性を高める基盤となる。",
+      "key_assumptions": [
+        "透明性の高い公的統計が市場メカニズムの円滑な機能と民間投資を促進する"
+      ],
+      "expected_effects": [
+        "サプライチェーンや各市場セクターにおける需給ミスマッチの緩和"
+      ],
+      "side_effects_and_risks": [
+        "秘匿処理やデータ修正に伴う情報伝達のタイムラグ"
+      ],
+      "missing_data": [
+        "民間事業者の統計利用度および意思決定へのインパクトを示す定量データ"
+      ],
+      "time_horizon_years": 2,
+      "check_indicators": [
+        "民間による統計データの利活用事例",
+        "市場の価格形成の効率性"
+      ],
+      "falsification_condition": "公的統計の有無が民間企業の生産性や市場の資源配分効率に影響を与えないことが判明した場合"
+    },
+    {
+      "school_id": "D_distribution",
+      "school_name": "分配・社会保障派",
+      "signal": "YELLOW",
+      "summary": "製造業の生産変動や雇用・賃金に直結する動態を把握し、産業構造転換に伴う雇用調整や所得分配の偏りを検証するための基礎資料とする。",
+      "key_assumptions": [
+        "生産活動の動向が労働者の雇用環境や所得水準に直接的な影響を与える"
+      ],
+      "expected_effects": [
+        "特定産業の不振に伴う雇用不安や所得格差への早期の政策的配慮"
+      ],
+      "side_effects_and_risks": [
+        "マクロの生産統計のみでは個別の労働者や家計への分配実態が隠蔽されるリスク"
+      ],
+      "missing_data": [
+        "品目別生産動向と現場の雇用・賃金水準の直結を示す詳細データ"
+      ],
+      "time_horizon_years": 2,
+      "check_indicators": [
+        "製造業就業者数の推移",
+        "労働分配率の変動"
+      ],
+      "falsification_condition": "生産動態統計の変動が労働者の所得や雇用環境の改善に全く結びつかない場合"
+    }
+  ]
+}

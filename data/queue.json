@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "bill_id": "2026-mof-auto-20261222-1-aHR0cHM6",
+    "bill_title": "予算・決算",
+    "source_agency": "MOF",
+    "source_url": "https://www.mof.go.jp/policy/budget/index.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "summary_note": "MOFの公開一覧（https://www.mof.go.jp/）から自動検知した項目。"
+  },
+  {
+    "bill_id": "2026-mof-auto-20261222-2-aHR0cHM6",
+    "bill_title": "関税制度",
+    "source_agency": "MOF",
+    "source_url": "https://www.mof.go.jp/policy/customs_tariff/index.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "summary_note": "MOFの公開一覧（https://www.mof.go.jp/）から自動検知した項目。"
+  },
+  {
+    "bill_id": "2026-mof-auto-20261222-3-aHR0cHM6",
+    "bill_title": "財政投融資",
+    "source_agency": "MOF",
+    "source_url": "https://www.mof.go.jp/policy/filp/index.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "summary_note": "MOFの公開一覧（https://www.mof.go.jp/）から自動検知した項目。"
+  },
+  {
+    "bill_id": "2026-meti-auto-20261222-1-aHR0cHM6",
+    "bill_title": "経済産業省生産動態統計 時系列表(61ヶ月)",
+    "source_agency": "METI",
+    "source_url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html#menu2",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "summary_note": "METIの公開一覧（https://www.meti.go.jp/statistics/index.html）から自動検知した項目。"
+  },
+  {
+    "bill_id": "2026-meti-auto-20261222-2-aHR0cHM6",
+    "bill_title": "製造工業生産能力・稼働率指数(10月分)",
+    "source_agency": "METI",
+    "source_url": "https://www.meti.go.jp/statistics/tyo/iip/result-1.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "summary_note": "METIの公開一覧（https://www.meti.go.jp/statistics/index.html）から自動検知した項目。"
+  },
+  {
+    "bill_id": "2026-meti-auto-20261222-3-aHR0cHM6",
+    "bill_title": "経済産業省生産動態統計確報(10月分)",
+    "source_agency": "METI",
+    "source_url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "summary_note": "METIの公開一覧（https://www.meti.go.jp/statistics/index.html）から自動検知した項目。"
+  }
+]

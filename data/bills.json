@@ -1,1 +1,722 @@
-[ ]
+[
+  {
+    "bill_id": "2026-mof-auto-20261222-1-aHR0cHM6",
+    "bill_title": "予算・決算",
+    "source_agency": "MOF",
+    "source_url": "https://www.mof.go.jp/policy/budget/index.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "evaluated_at": "2026-12-22",
+    "model_name": "gemini-3.5-flash-lite",
+    "prompt_version": "v2.1-ministry-auto",
+    "schools": [
+      {
+        "school_id": "A_fiscal_discipline",
+        "school_name": "財政規律重視派",
+        "signal": "GREEN",
+        "summary": "概算要求や予算編成プロセス、決算の国会提出を通じて、歳出の抑制と持続可能な財政運営の維持を図る点に整合的である。",
+        "key_assumptions": [
+          "歳出上限の管理が財政の信認を維持する",
+          "概算要求基準の設定が野放図な財政拡大を防ぐ"
+        ],
+        "expected_effects": [
+          "国債発行額の抑制を通じた金利安定効果",
+          "中長期的な財政健全化の確保"
+        ],
+        "side_effects_and_risks": [
+          "急激な歳出抑制による短期的な行政サービス・インフラ投資の停滞"
+        ],
+        "missing_data": [
+          "具体的な歳出削減額および税収実績の詳細データ"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "一般会計歳出総額",
+          "国債発行残高の対GDP比"
+        ],
+        "falsification_condition": "歳出管理ルールが形骸化し、国債発行額が過去の水準を大きく上回って金利上昇圧力が顕在化した場合"
+      },
+      {
+        "school_id": "B_keynesian",
+        "school_name": "需要喚起重視派",
+        "signal": "YELLOW",
+        "summary": "投資枠の設定等は需要喚起の余地を残すものの、全体の予算編成において歳出削減や枠組みの厳格さが優先される場合、景気刺激効果が限定的となる懸念がある。",
+        "key_assumptions": [
+          "財政支出の規模がマクロ経済の有効需要を左右する",
+          "投資枠の活用が民間投資を誘発する"
+        ],
+        "expected_effects": [
+          "特定分野への財政支出を通じた景気の下支え効果"
+        ],
+        "side_effects_and_risks": [
+          "厳格なシーリングや予算制約によるデフレ圧力の継続"
+        ],
+        "missing_data": [
+          "「強く豊かな日本」投資枠の具体的な乗数効果と実質GDPへの寄与度"
+        ],
+        "time_horizon_years": 2,
+        "check_indicators": [
+          "実質GDP成長率",
+          "民間設備投資の推移"
+        ],
+        "falsification_condition": "財政緊縮的な予算編成にもかかわらず自律的な民間需要が急拡大し、目標とする成長率を大幅に超えた場合"
+      },
+      {
+        "school_id": "C_market_reform",
+        "school_name": "市場機能重視派",
+        "signal": "YELLOW",
+        "summary": "予算執行調査や公共調達の効率化等によるP.D.C.A.の推進は評価できるが、政府支出の肥大化自体が市場メカニズムへの介入を招くリスクがある。",
+        "key_assumptions": [
+          "予算執行の透明化と効率化が資源配分の最適化につながる",
+          "民間委託や公共調達の競争原理がコスト削減を生む"
+        ],
+        "expected_effects": [
+          "行政コストの削減",
+          "事業別フルコスト情報開示による市場の規律付け"
+        ],
+        "side_effects_and_risks": [
+          "硬直的な予算配分構造が温存され、新陳代謝が阻害されるリスク"
+        ],
+        "missing_data": [
+          "事業別フルコスト情報の詳細な費用対効果分析データ"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "公共調達における競争入札比率",
+          "行政事業レビューの改善実施率"
+        ],
+        "falsification_condition": "予算執行調査や情報公開の拡大にもかかわらず、非効率な事業の縮小が進まず市場の資源配分機能が低下した場合"
+      },
+      {
+        "school_id": "D_distribution",
+        "school_name": "分配・社会保障派",
+        "signal": "YELLOW",
+        "summary": "国家公務員共済組合事業統計や各種社会保障関連データの管理が含まれる一方、歳出全体の抑制基調が社会保障給付や再分配機能に与える影響に注視が必要である。",
+        "key_assumptions": [
+          "予算配分が所得再分配と社会インフラの維持に直結する",
+          "適正な統計管理が社会保障制度の持続性を支える"
+        ],
+        "expected_effects": [
+          "社会保障関係費の透明性向上と安定的な給付管理"
+        ],
+        "side_effects_and_risks": [
+          "財政規律を重視するあまり、必要な社会保障費や福祉サービスへの支出が圧迫されるリスク"
+        ],
+        "missing_data": [
+          "社会保障給付の将来推計と世代間格差に関する詳細データ"
+        ],
+        "time_horizon_years": 5,
+        "check_indicators": [
+          "社会保障関係費の伸び率",
+          "所得再分配後のGini係数"
+        ],
+        "falsification_condition": "財政フレームの維持によっても格差が縮小し、社会保障の持続可能性に関する指標が改善傾向を示した場合"
+      }
+    ]
+  },
+  {
+    "bill_id": "2026-mof-auto-20261222-2-aHR0cHM6",
+    "bill_title": "関税制度",
+    "source_agency": "MOF",
+    "source_url": "https://www.mof.go.jp/policy/customs_tariff/index.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "evaluated_at": "2026-12-22",
+    "model_name": "gemini-3.5-flash-lite",
+    "prompt_version": "v2.1-ministry-auto",
+    "schools": [
+      {
+        "school_id": "A_fiscal_discipline",
+        "school_name": "財政規律重視派",
+        "signal": "GREEN",
+        "summary": "関税収入の適正かつ公平な賦課・徴収による財政収入の確保と、歳入基盤の安定化に寄与する点をおおむね評価する。",
+        "key_assumptions": [
+          "関税の適正な徴収が財政収入の下支えとなる",
+          "水際での確実な執行が漏れを防ぐ"
+        ],
+        "expected_effects": [
+          "関税収入の安定確保",
+          "適正申告による課税公平性の維持"
+        ],
+        "side_effects_and_risks": [
+          "徴収コストや執行コストの増大リスク",
+          "貿易量の変動による歳入の不確実性"
+        ],
+        "missing_data": [
+          "具体的な関税収入の歳入実績と執行コストの対比データ",
+          "免税措置等による減収効果の詳細"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "関税収入の推移",
+          "税関における徴収効率"
+        ],
+        "falsification_condition": "関税収入が想定外の構造的要因で大幅に減少し、執行コストが徴収額を上回る場合"
+      },
+      {
+        "school_id": "B_keynesian",
+        "school_name": "需要喚起重視派",
+        "signal": "YELLOW",
+        "summary": "関税政策を通じた国内産業保護は一定の国内需要を維持するが、保護主義的な引き上げが貿易量を縮小させマクロ経済に負の影響を及ぼす懸念がある。",
+        "key_assumptions": [
+          "関税による国内産業保護が雇用と国内需要を下支えする",
+          "自由貿易体制の維持が輸出産業の需要を左右する"
+        ],
+        "expected_effects": [
+          "特定国内産業の保護による設備投資・雇用の維持",
+          "経済連携を通じた貿易円滑化の効果"
+        ],
+        "side_effects_and_risks": [
+          "過度な保護によるコスト増と国内消費者の購買力低下",
+          "貿易摩擦や報復措置による輸出需要の減退"
+        ],
+        "missing_data": [
+          "関税変更がマクロ経済の有効需要に与える純影響の試算",
+          "輸出入代替効果の定量データ"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "貿易統計における輸出入の推移",
+          "国内生産者物価および消費者物価の動向"
+        ],
+        "falsification_condition": "関税政策の変更が輸出入の急減を招き、国内の有効需要を著しく冷え込ませた場合"
+      },
+      {
+        "school_id": "C_market_reform",
+        "school_name": "市場機能重視派",
+        "signal": "YELLOW",
+        "summary": "自由貿易体制の維持や貿易の円滑化によるサプライチェーンの効率化は評価するが、関税賦課そのものは資源配分の歪みを生む可能性がある。",
+        "key_assumptions": [
+          "貿易の円滑化とルール明確化が市場の透明性を高める",
+          "関税や非関税障壁は本来の市場メカニズムを歪める要因となり得る"
+        ],
+        "expected_effects": [
+          "水際手続きのデジタル化・効率化による取引コストの削減",
+          "公平な競争条件の確保"
+        ],
+        "side_effects_and_risks": [
+          "特定の国内産業への優遇が市場メカニズムによる新陳代謝を阻害するリスク",
+          "複雑な関税率構造によるコンプライアンスコストの発生"
+        ],
+        "missing_data": [
+          "関税手続きの電子化による具体的なコスト削減効果の試算",
+          "関税率の歪みによる経済厚生損失の推計"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "通関所要時間の短縮状況",
+          "貿易関連の手数料・コンプライアンスコストの推移"
+        ],
+        "falsification_condition": "関税制度や例外措置の複雑化により、通関コストが増大し貿易全体の効率性が低下した場合"
+      },
+      {
+        "school_id": "D_distribution",
+        "school_name": "分配・社会保障派",
+        "signal": "YELLOW",
+        "summary": "水際での取締りによる国民の安全・安心の確保は評価する一方、関税が生活必需品等に課される場合の逆進性や所得分配への影響に留意が必要である。",
+        "key_assumptions": [
+          "水際取締りは不正薬物や危険物から社会を守る公共財である",
+          "輸入品にかかる関税は国内の低所得層の消費生活コストに影響を与え得る"
+        ],
+        "expected_effects": [
+          "安全・安心な社会インフラの維持と不正流通の防止",
+          "国内の脆弱な産業分野における急激な雇用喪失の緩和"
+        ],
+        "side_effects_and_risks": [
+          "生活必需品等の価格上昇を通じた実質所得の目減り（特に低所得層への負担）",
+          "特定産業の保護が消費者の負担に転嫁される構造"
+        ],
+        "missing_data": [
+          "関税が家計の所得階層別消費に与える負担割合のデータ",
+          "水際対策の社会的損失防止効果の貨幣換算値"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "水際における不正物品の検挙・差止状況",
+          "輸入消費財の価格変動と家計負担の相関"
+        ],
+        "falsification_condition": "関税引き上げ等により生活必需品価格が高騰し、低所得層の実質生活水準が明確に悪化した場合"
+      }
+    ]
+  },
+  {
+    "bill_id": "2026-mof-auto-20261222-3-aHR0cHM6",
+    "bill_title": "財政投融資",
+    "source_agency": "MOF",
+    "source_url": "https://www.mof.go.jp/policy/filp/index.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "evaluated_at": "2026-12-22",
+    "model_name": "gemini-3.5-flash-lite",
+    "prompt_version": "v2.1-ministry-auto",
+    "schools": [
+      {
+        "school_id": "A_fiscal_discipline",
+        "school_name": "財政規律重視派",
+        "signal": "YELLOW",
+        "summary": "財投債の発行による資金調達は国の直接的な税負担を伴わないが、将来の償還確実性と財政投融資特別会計の健全性維持が不可欠である。",
+        "key_assumptions": [
+          "財投債の元利払いは融資先の回収金によって完全に賄われること",
+          "財政健全化目標との整合性が保たれること"
+        ],
+        "expected_effects": [
+          "税負担に依存しない大規模プロジェクト資金の供給",
+          "特別会計を通じた規律ある資金管理"
+        ],
+        "side_effects_and_risks": [
+          "金利上昇局面における財投債の調達コスト増加",
+          "融資先の債務不履行による将来的な財政負担リスク"
+        ],
+        "missing_data": [
+          "個別事業の政策コスト分析の詳細な将来予測値",
+          "金利変動に対する感応度分析の最新データ"
+        ],
+        "time_horizon_years": 5,
+        "check_indicators": [
+          "財政融資資金現在高の推移",
+          "政策コスト分析の損益状況"
+        ],
+        "falsification_condition": "融資先のデフォルト率が想定を大きく上回り、回収金による財投債償還が困難になった場合"
+      },
+      {
+        "school_id": "B_keynesian",
+        "school_name": "需要喚起重視派",
+        "signal": "GREEN",
+        "summary": "民間では対応が困難な長期・超長期のインフラ投資や資金供給を補完し、有効需要の創出と持続的な経済活動を支える役割を果たす。",
+        "key_assumptions": [
+          "民間金融機関が供給できない長期・低利資金に明確な需要が存在すること",
+          "公共投資等の乗数効果により実体経済の生産性が向上すること"
+        ],
+        "expected_effects": [
+          "大規模プロジェクト実施による景気の下支え",
+          "将来の経済成長に向けた基盤整備の促進"
+        ],
+        "side_effects_and_risks": [
+          "過度な公的関与による民間投資のクラウディングアウト",
+          "非効率なプロジェクトへの資金配分による資源の硬直化"
+        ],
+        "missing_data": [
+          "財投事業が生み出すマクロ経済的な需要喚起効果の具体値",
+          "民間投資との競合状況に関する詳細な市場調査"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "財政投融資計画の月別実行状況",
+          "関連インフラ投資の進捗率"
+        ],
+        "falsification_condition": "長期・低利の資金供給にもかかわらず、設備投資やプロジェクトの起工数が停滞した場合"
+      },
+      {
+        "school_id": "C_market_reform",
+        "school_name": "市場機能重視派",
+        "signal": "YELLOW",
+        "summary": "公的資金の投入は市場の価格発見機能を歪める恐れがあるため、民間金融市場との役割分担と厳格な事業評価が求められる。",
+        "key_assumptions": [
+          "原則として民間資金が優先されるべきであり、財投は真の市場の失敗領域に限定されること",
+          "融資先の財務健全性が市場原理に基づいて評価されること"
+        ],
+        "expected_effects": [
+          "市場の補完を通じた効率的なリスクマネーの供給",
+          "財投機関の経営効率化と透明性の向上"
+        ],
+        "side_effects_and_risks": [
+          "官業優位による民間金融機関のビジネス機会の縮小",
+          "リスクテイキングの肥大化とモラルハザード"
+        ],
+        "missing_data": [
+          "民間金融市場からの代替可能性に関する比較データ",
+          "各財投機関の自己資本比率や財務健全性の詳細"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "民間金融機関との協調融資の割合",
+          "財投機関のコスト効率化指標"
+        ],
+        "falsification_condition": "民間金融機関で融資可能な案件に対してまで公的資金が大量に流入していることが判明した場合"
+      },
+      {
+        "school_id": "D_distribution",
+        "school_name": "分配・社会保障派",
+        "signal": "GREEN",
+        "summary": "地域社会の基盤整備や災害対応など、利益追求型の民間資金では対応できない社会的弱者や地域間の格差是正に寄与する。",
+        "key_assumptions": [
+          "地方公共団体や政策的インフラへの資金供給が社会的便益をもたらすこと",
+          "東日本大震災等の災害対応や危機管理投資が継続的に必要とされていること"
+        ],
+        "expected_effects": [
+          "地方公共団体向け財政融資を通じた地域経済の安定",
+          "災害時等における強靭な社会資本の維持"
+        ],
+        "side_effects_and_risks": [
+          "地方自治体の過度な債務依存と財政構造の硬直化",
+          "費用対効果の低い地域プロジェクトへの資源配分の固定化"
+        ],
+        "missing_data": [
+          "地方公共団体の返済能力に関する網羅的な信用リスクデータ",
+          "社会的投資による格差是正効果の測定指標"
+        ],
+        "time_horizon_years": 5,
+        "check_indicators": [
+          "地方公共団体向け財政融資の残高と貸付条件",
+          "災害対応・危機管理関連の執行実績"
+        ],
+        "falsification_condition": "地域インフラ整備や災害対応の資金需要が十分に満たされず、地域間格差が拡大した場合"
+      }
+    ]
+  },
+  {
+    "bill_id": "2026-meti-auto-20261222-1-aHR0cHM6",
+    "bill_title": "経済産業省生産動態統計 時系列表(61ヶ月)",
+    "source_agency": "METI",
+    "source_url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html#menu2",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "evaluated_at": "2026-12-22",
+    "model_name": "gemini-3.5-flash-lite",
+    "prompt_version": "v2.1-ministry-auto",
+    "schools": [
+      {
+        "school_id": "A_fiscal_discipline",
+        "school_name": "財政規律重視派",
+        "signal": "YELLOW",
+        "summary": "実体経済の生産動向を把握し、補助金や財政支出の効果を検証する基礎データとして統計の正確性と継続的維持を重視する。",
+        "key_assumptions": [
+          "統計データに基づく正確なマクロ経済および産業構造の把握が不可欠である"
+        ],
+        "expected_effects": [
+          "財政資金が投入される産業分野の生産効率や実態把握の精度向上"
+        ],
+        "side_effects_and_risks": [
+          "統計収集にかかる事務負担およびコストの発生"
+        ],
+        "missing_data": [
+          "当該生産動態統計に対応する具体的な財政支出の費用対効果分析データ"
+        ],
+        "time_horizon_years": 1,
+        "check_indicators": [
+          "鉱工業生産指数の推移",
+          "統計データに基づく政策検証件数"
+        ],
+        "falsification_condition": "統計データの整備が財政支出の効率化や規律維持に一切寄与しないことが実証された場合"
+      },
+      {
+        "school_id": "B_keynesian",
+        "school_name": "需要喚起重視派",
+        "signal": "GREEN",
+        "summary": "生産動態統計の時系列データを通じて鉱工業生産や製造業の景気循環を把握し、適切な需要喚起策や景気刺激策のタイミングを判断する。",
+        "key_assumptions": [
+          "生産動向の正確なモニタリングが機動的な財政・金融政策による有効需要の創出に資する"
+        ],
+        "expected_effects": [
+          "景気減速局面における迅速な経済対策および需要喚起策の立案"
+        ],
+        "side_effects_and_risks": [
+          "速報値と確報値の乖離による政策判断の遅れや誤認の可能性"
+        ],
+        "missing_data": [
+          "各産業部門別の詳細な乗数効果の推計値"
+        ],
+        "time_horizon_years": 1,
+        "check_indicators": [
+          "前月比・前年同月比の生産指数",
+          "製造業の設備稼働率"
+        ],
+        "falsification_condition": "生産統計の動向と実際のマクロ経済の需要変動との相関が完全に失われた場合"
+      },
+      {
+        "school_id": "C_market_reform",
+        "school_name": "市場機能重視派",
+        "signal": "YELLOW",
+        "summary": "産業活動の正確な統計公表は民間企業および投資家の意思決定コストを下げ、市場における資源配分の効率性を高める基盤となる。",
+        "key_assumptions": [
+          "透明性の高い公的統計が市場メカニズムの円滑な機能と民間投資を促進する"
+        ],
+        "expected_effects": [
+          "サプライチェーンや各市場セクターにおける需給ミスマッチの緩和"
+        ],
+        "side_effects_and_risks": [
+          "秘匿処理やデータ修正に伴う情報伝達のタイムラグ"
+        ],
+        "missing_data": [
+          "民間事業者の統計利用度および意思決定へのインパクトを示す定量データ"
+        ],
+        "time_horizon_years": 2,
+        "check_indicators": [
+          "民間による統計データの利活用事例",
+          "市場の価格形成の効率性"
+        ],
+        "falsification_condition": "公的統計の有無が民間企業の生産性や市場の資源配分効率に影響を与えないことが判明した場合"
+      },
+      {
+        "school_id": "D_distribution",
+        "school_name": "分配・社会保障派",
+        "signal": "YELLOW",
+        "summary": "製造業の生産変動や雇用・賃金に直結する動態を把握し、産業構造転換に伴う雇用調整や所得分配の偏りを検証するための基礎資料とする。",
+        "key_assumptions": [
+          "生産活動の動向が労働者の雇用環境や所得水準に直接的な影響を与える"
+        ],
+        "expected_effects": [
+          "特定産業の不振に伴う雇用不安や所得格差への早期の政策的配慮"
+        ],
+        "side_effects_and_risks": [
+          "マクロの生産統計のみでは個別の労働者や家計への分配実態が隠蔽されるリスク"
+        ],
+        "missing_data": [
+          "品目別生産動向と現場の雇用・賃金水準の直結を示す詳細データ"
+        ],
+        "time_horizon_years": 2,
+        "check_indicators": [
+          "製造業就業者数の推移",
+          "労働分配率の変動"
+        ],
+        "falsification_condition": "生産動態統計の変動が労働者の所得や雇用環境の改善に全く結びつかない場合"
+      }
+    ]
+  },
+  {
+    "bill_id": "2026-meti-auto-20261222-2-aHR0cHM6",
+    "bill_title": "製造工業生産能力・稼働率指数(10月分)",
+    "source_agency": "METI",
+    "source_url": "https://www.meti.go.jp/statistics/tyo/iip/result-1.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "evaluated_at": "2026-12-22",
+    "model_name": "gemini-3.5-flash-lite",
+    "prompt_version": "v2.1-ministry-auto",
+    "schools": [
+      {
+        "school_id": "A_fiscal_discipline",
+        "school_name": "財政規律重視派",
+        "signal": "YELLOW",
+        "summary": "稼働率および生産能力の頭打ち傾向から、産業構造の効率性停滞が懸念される。無駄な補助金支出を避け、自律的な設備投資を促すべき。",
+        "key_assumptions": [
+          "生産能力指数の横ばいは民間部門の投資選別が進んでいる証拠である",
+          "財政支出による人工的な需要創出は非効率な設備を延命させる"
+        ],
+        "expected_effects": [
+          "非効率な設備の淘汰が進む",
+          "財政負担の抑制"
+        ],
+        "side_effects_and_risks": [
+          "一部基幹産業における一時的な供給力低下",
+          "投資マインドの冷え込みによる成長力鈍化"
+        ],
+        "missing_data": [
+          "企業別の投資収益率（ROIC）データ",
+          "老朽化設備の廃棄ペースの詳細"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "民間設備投資の推移",
+          "製造工業生産能力指数のトレンド"
+        ],
+        "falsification_condition": "生産能力の停滞にもかかわらず民間設備投資が持続的に拡大し、全要素生産性が上昇した場合"
+      },
+      {
+        "school_id": "B_keynesian",
+        "school_name": "需要喚起重視派",
+        "signal": "RED",
+        "summary": "稼働率の低下と生産・出荷の前年同月比マイナスは実需の不足を示しており、財政出動による強力な有効需要の創出が急務である。",
+        "key_assumptions": [
+          "現在の稼働率低下は総需要の不足に起因する",
+          "適切な財政政策が企業の生産活動を即座に刺激する"
+        ],
+        "expected_effects": [
+          "製造業の稼働率上昇",
+          "在庫の適切な消化と生産活動の活発化"
+        ],
+        "side_effects_and_risks": [
+          "需要不足分野への過剰投資とリソースの固定化",
+          "財政赤字の拡大"
+        ],
+        "missing_data": [
+          "財別・品目別の最終需要の価格弾力性",
+          "セクター別の受注残データ"
+        ],
+        "time_horizon_years": 1,
+        "check_indicators": [
+          "製造工業稼働率指数",
+          "出荷指数および在庫率指数"
+        ],
+        "falsification_condition": "需要喚起策を実施せずとも自律的に稼働率と生産指数が急回復した場合"
+      },
+      {
+        "school_id": "C_market_reform",
+        "school_name": "市場機能重視派",
+        "signal": "YELLOW",
+        "summary": "鉄鋼や金属製品など特定業種での稼働率低下が目立っており、参入障壁や規制の緩和を通じた産業の新陳代謝と流動化が必要である。",
+        "key_assumptions": [
+          "業種間格差は市場メカニズムを通じた資源配分の見直しシグナルである",
+          "規制緩和が企業の自律的な生産性向上を導く"
+        ],
+        "expected_effects": [
+          "成長分野への労働および資本の円滑な移動",
+          "産業全体のトータルなコスト競争力強化"
+        ],
+        "side_effects_and_risks": [
+          "構造改革プロセスにおける一時的な失業や遊休資産の発生",
+          "伝統的素材産業の急激な縮小"
+        ],
+        "missing_data": [
+          "労働移動の摩擦係数を示すデータ",
+          "各業種間の資本移動コスト"
+        ],
+        "time_horizon_years": 5,
+        "check_indicators": [
+          "業種別稼働率のばらつき",
+          "新規参入企業数と事業撤退数"
+        ],
+        "falsification_condition": "市場の自動調整機能が完全に機能不全に陥り、構造改革なしでは経済全体の縮小が不可避であることが証明された場合"
+      },
+      {
+        "school_id": "D_distribution",
+        "school_name": "分配・社会保障派",
+        "signal": "RED",
+        "summary": "製造業の生産・出荷の低迷は雇用者の所得環境に悪影響を及ぼし、内需の基盤を揺るがすため、労働者への利益分配とセーフティネット強化が必要。",
+        "key_assumptions": [
+          "製造業の業況悪化はサプライチェーン全体の賃金水準に波及する",
+          "公正な富の分配が安定的な消費需要を生む"
+        ],
+        "expected_effects": [
+          "家計所得の下支え",
+          "サプライチェーン末端の労働環境改善"
+        ],
+        "side_effects_and_risks": [
+          "企業の固定費増大による一段の生産調整圧力",
+          "国際競争力の低下"
+        ],
+        "missing_data": [
+          "製造業末端の下請け企業における賃金動向",
+          "雇用者報酬の分配率の推移"
+        ],
+        "time_horizon_years": 2,
+        "check_indicators": [
+          "雇用者報酬の伸び率",
+          "製造業の就業者数と有効求人倍率"
+        ],
+        "falsification_condition": "分配政策への言及なしに、製造業の低迷から自律的に労働者の実質賃金と消費が大幅に改善した場合"
+      }
+    ]
+  },
+  {
+    "bill_id": "2026-meti-auto-20261222-3-aHR0cHM6",
+    "bill_title": "経済産業省生産動態統計確報(10月分)",
+    "source_agency": "METI",
+    "source_url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html",
+    "reference_period": "2026-12",
+    "submitted_at": "2026-12-22",
+    "status": "審議中",
+    "evaluated_at": "2026-12-22",
+    "model_name": "gemini-3.5-flash-lite",
+    "prompt_version": "v2.1-ministry-auto",
+    "schools": [
+      {
+        "school_id": "A_fiscal_discipline",
+        "school_name": "財政規律重視派",
+        "signal": "YELLOW",
+        "summary": "生産動態統計に基づく実体経済の動向確認は財政支出の効果検証に不可欠であり、過度な歳出拡大を抑制するための基礎データとして慎重な検証が求められる。",
+        "key_assumptions": [
+          "実体経済の生産動向が正確に把握されること",
+          "財政資金の投入が効率的に行われること"
+        ],
+        "expected_effects": [
+          "データに基づく規律ある財政運営の維持"
+        ],
+        "side_effects_and_risks": [
+          "統計データの遅れによる政策判断の硬直化"
+        ],
+        "missing_data": [
+          "財政収支への具体的な影響額",
+          "特定産業への補助金依存度"
+        ],
+        "time_horizon_years": 1,
+        "check_indicators": [
+          "鉱工業生産指数",
+          "財政支出の費用対効果"
+        ],
+        "falsification_condition": "統計データに基づく検証を行わずに財政支出が拡大した場合"
+      },
+      {
+        "school_id": "B_keynesian",
+        "school_name": "需要喚起重視派",
+        "signal": "GREEN",
+        "summary": "生産動態統計により供給サイドの活動状況を確認しつつ、有効需要を創出するためのタイムリーな財政・金融政策の判断材料として活用すべきである。",
+        "key_assumptions": [
+          "生産活動の変動がマクロ経済の需要に直結すること",
+          "適切な需要喚起策が景気を下支えすること"
+        ],
+        "expected_effects": [
+          "正確な統計把握を通じた迅速な需要喚起策の実施"
+        ],
+        "side_effects_and_risks": [
+          "供給制約下での過剰な需要喚起によるインフレ圧力"
+        ],
+        "missing_data": [
+          "需要不足ギャップの正確な数値"
+        ],
+        "time_horizon_years": 1,
+        "check_indicators": [
+          "鉱工業出荷・在庫指数",
+          "設備投資動向"
+        ],
+        "falsification_condition": "統計上の生産減少にもかかわらず需要喚起策が一切講じられない場合"
+      },
+      {
+        "school_id": "C_market_reform",
+        "school_name": "市場機能重視派",
+        "signal": "GREEN",
+        "summary": "生産動態統計はサプライチェーンのボトルネックや産業構造の変化を映す鏡であり、規制緩和や市場メカニズムの改善を通じた生産性向上の判断に資する。",
+        "key_assumptions": [
+          "統計データが自由な市場競争と企業活動の結果を反映していること",
+          "市場の自律調整機能が有効に働くこと"
+        ],
+        "expected_effects": [
+          "産業構造転換の促進",
+          "サプライチェーンの効率化"
+        ],
+        "side_effects_and_risks": [
+          "特定セクターの衰退に対する過度な政府介入の誘発"
+        ],
+        "missing_data": [
+          "品目別接続係数の詳細な影響分析"
+        ],
+        "time_horizon_years": 3,
+        "check_indicators": [
+          "生産能力指数",
+          "業種別生産性推移"
+        ],
+        "falsification_condition": "市場のシグナルを無視した硬直的な産業統制が強化された場合"
+      },
+      {
+        "school_id": "D_distribution",
+        "school_name": "分配・社会保障派",
+        "signal": "YELLOW",
+        "summary": "生産活動の成果が労働者の賃金や雇用へ適切に還元されているかを検証するため、生産動態と労働分配率の連動性を注視する必要がある。",
+        "key_assumptions": [
+          "製造業等の生産動態が雇用と賃金に波及すること",
+          "公正な分配が持続的成長の基盤であること"
+        ],
+        "expected_effects": [
+          "所得格差の是正につながる政策立案の基礎資料化"
+        ],
+        "side_effects_and_risks": [
+          "生産停滞が直接雇用者への分配悪化を招くリスク"
+        ],
+        "missing_data": [
+          "統計対象業種における賃金変動データ"
+        ],
+        "time_horizon_years": 2,
+        "check_indicators": [
+          "雇用者報酬の伸び率",
+          "生産動態と賃金の相関"
+        ],
+        "falsification_condition": "生産が拡大しているにもかかわらず労働分配率が低下し続ける場合"
+      }
+    ]
+  }
+]

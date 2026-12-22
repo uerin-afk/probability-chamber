@@ -1,0 +1,116 @@
+{
+  "bill_id": "2026-mof-auto-20261222-1-aHR0cHM6",
+  "bill_title": "予算・決算",
+  "source_agency": "MOF",
+  "source_url": "https://www.mof.go.jp/policy/budget/index.html",
+  "reference_period": "2026-12",
+  "submitted_at": "2026-12-22",
+  "status": "審議中",
+  "evaluated_at": "2026-12-22",
+  "model_name": "gemini-3.5-flash-lite",
+  "prompt_version": "v2.1-ministry-auto",
+  "schools": [
+    {
+      "school_id": "A_fiscal_discipline",
+      "school_name": "財政規律重視派",
+      "signal": "GREEN",
+      "summary": "概算要求や予算編成プロセス、決算の国会提出を通じて、歳出の抑制と持続可能な財政運営の維持を図る点に整合的である。",
+      "key_assumptions": [
+        "歳出上限の管理が財政の信認を維持する",
+        "概算要求基準の設定が野放図な財政拡大を防ぐ"
+      ],
+      "expected_effects": [
+        "国債発行額の抑制を通じた金利安定効果",
+        "中長期的な財政健全化の確保"
+      ],
+      "side_effects_and_risks": [
+        "急激な歳出抑制による短期的な行政サービス・インフラ投資の停滞"
+      ],
+      "missing_data": [
+        "具体的な歳出削減額および税収実績の詳細データ"
+      ],
+      "time_horizon_years": 3,
+      "check_indicators": [
+        "一般会計歳出総額",
+        "国債発行残高の対GDP比"
+      ],
+      "falsification_condition": "歳出管理ルールが形骸化し、国債発行額が過去の水準を大きく上回って金利上昇圧力が顕在化した場合"
+    },
+    {
+      "school_id": "B_keynesian",
+      "school_name": "需要喚起重視派",
+      "signal": "YELLOW",
+      "summary": "投資枠の設定等は需要喚起の余地を残すものの、全体の予算編成において歳出削減や枠組みの厳格さが優先される場合、景気刺激効果が限定的となる懸念がある。",
+      "key_assumptions": [
+        "財政支出の規模がマクロ経済の有効需要を左右する",
+        "投資枠の活用が民間投資を誘発する"
+      ],
+      "expected_effects": [
+        "特定分野への財政支出を通じた景気の下支え効果"
+      ],
+      "side_effects_and_risks": [
+        "厳格なシーリングや予算制約によるデフレ圧力の継続"
+      ],
+      "missing_data": [
+        "「強く豊かな日本」投資枠の具体的な乗数効果と実質GDPへの寄与度"
+      ],
+      "time_horizon_years": 2,
+      "check_indicators": [
+        "実質GDP成長率",
+        "民間設備投資の推移"
+      ],
+      "falsification_condition": "財政緊縮的な予算編成にもかかわらず自律的な民間需要が急拡大し、目標とする成長率を大幅に超えた場合"
+    },
+    {
+      "school_id": "C_market_reform",
+      "school_name": "市場機能重視派",
+      "signal": "YELLOW",
+      "summary": "予算執行調査や公共調達の効率化等によるP.D.C.A.の推進は評価できるが、政府支出の肥大化自体が市場メカニズムへの介入を招くリスクがある。",
+      "key_assumptions": [
+        "予算執行の透明化と効率化が資源配分の最適化につながる",
+        "民間委託や公共調達の競争原理がコスト削減を生む"
+      ],
+      "expected_effects": [
+        "行政コストの削減",
+        "事業別フルコスト情報開示による市場の規律付け"
+      ],
+      "side_effects_and_risks": [
+        "硬直的な予算配分構造が温存され、新陳代謝が阻害されるリスク"
+      ],
+      "missing_data": [
+        "事業別フルコスト情報の詳細な費用対効果分析データ"
+      ],
+      "time_horizon_years": 3,
+      "check_indicators": [
+        "公共調達における競争入札比率",
+        "行政事業レビューの改善実施率"
+      ],
+      "falsification_condition": "予算執行調査や情報公開の拡大にもかかわらず、非効率な事業の縮小が進まず市場の資源配分機能が低下した場合"
+    },
+    {
+      "school_id": "D_distribution",
+      "school_name": "分配・社会保障派",
+      "signal": "YELLOW",
+      "summary": "国家公務員共済組合事業統計や各種社会保障関連データの管理が含まれる一方、歳出全体の抑制基調が社会保障給付や再分配機能に与える影響に注視が必要である。",
+      "key_assumptions": [
+        "予算配分が所得再分配と社会インフラの維持に直結する",
+        "適正な統計管理が社会保障制度の持続性を支える"
+      ],
+      "expected_effects": [
+        "社会保障関係費の透明性向上と安定的な給付管理"
+      ],
+      "side_effects_and_risks": [
+        "財政規律を重視するあまり、必要な社会保障費や福祉サービスへの支出が圧迫されるリスク"
+      ],
+      "missing_data": [
+        "社会保障給付の将来推計と世代間格差に関する詳細データ"
+      ],
+      "time_horizon_years": 5,
+      "check_indicators": [
+        "社会保障関係費の伸び率",
+        "所得再分配後のGini係数"
+      ],
+      "falsification_condition": "財政フレームの維持によっても格差が縮小し、社会保障の持続可能性に関する指標が改善傾向を示した場合"
+    }
+  ]
+}

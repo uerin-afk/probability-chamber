@@ -1,0 +1,116 @@
+{
+  "bill_id": "2026-meti-auto-20261222-3-aHR0cHM6",
+  "bill_title": "経済産業省生産動態統計確報(10月分)",
+  "source_agency": "METI",
+  "source_url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html",
+  "reference_period": "2026-12",
+  "submitted_at": "2026-12-22",
+  "status": "審議中",
+  "evaluated_at": "2026-12-22",
+  "model_name": "gemini-3.5-flash-lite",
+  "prompt_version": "v2.1-ministry-auto",
+  "schools": [
+    {
+      "school_id": "A_fiscal_discipline",
+      "school_name": "財政規律重視派",
+      "signal": "YELLOW",
+      "summary": "生産動態統計に基づく実体経済の動向確認は財政支出の効果検証に不可欠であり、過度な歳出拡大を抑制するための基礎データとして慎重な検証が求められる。",
+      "key_assumptions": [
+        "実体経済の生産動向が正確に把握されること",
+        "財政資金の投入が効率的に行われること"
+      ],
+      "expected_effects": [
+        "データに基づく規律ある財政運営の維持"
+      ],
+      "side_effects_and_risks": [
+        "統計データの遅れによる政策判断の硬直化"
+      ],
+      "missing_data": [
+        "財政収支への具体的な影響額",
+        "特定産業への補助金依存度"
+      ],
+      "time_horizon_years": 1,
+      "check_indicators": [
+        "鉱工業生産指数",
+        "財政支出の費用対効果"
+      ],
+      "falsification_condition": "統計データに基づく検証を行わずに財政支出が拡大した場合"
+    },
+    {
+      "school_id": "B_keynesian",
+      "school_name": "需要喚起重視派",
+      "signal": "GREEN",
+      "summary": "生産動態統計により供給サイドの活動状況を確認しつつ、有効需要を創出するためのタイムリーな財政・金融政策の判断材料として活用すべきである。",
+      "key_assumptions": [
+        "生産活動の変動がマクロ経済の需要に直結すること",
+        "適切な需要喚起策が景気を下支えすること"
+      ],
+      "expected_effects": [
+        "正確な統計把握を通じた迅速な需要喚起策の実施"
+      ],
+      "side_effects_and_risks": [
+        "供給制約下での過剰な需要喚起によるインフレ圧力"
+      ],
+      "missing_data": [
+        "需要不足ギャップの正確な数値"
+      ],
+      "time_horizon_years": 1,
+      "check_indicators": [
+        "鉱工業出荷・在庫指数",
+        "設備投資動向"
+      ],
+      "falsification_condition": "統計上の生産減少にもかかわらず需要喚起策が一切講じられない場合"
+    },
+    {
+      "school_id": "C_market_reform",
+      "school_name": "市場機能重視派",
+      "signal": "GREEN",
+      "summary": "生産動態統計はサプライチェーンのボトルネックや産業構造の変化を映す鏡であり、規制緩和や市場メカニズムの改善を通じた生産性向上の判断に資する。",
+      "key_assumptions": [
+        "統計データが自由な市場競争と企業活動の結果を反映していること",
+        "市場の自律調整機能が有効に働くこと"
+      ],
+      "expected_effects": [
+        "産業構造転換の促進",
+        "サプライチェーンの効率化"
+      ],
+      "side_effects_and_risks": [
+        "特定セクターの衰退に対する過度な政府介入の誘発"
+      ],
+      "missing_data": [
+        "品目別接続係数の詳細な影響分析"
+      ],
+      "time_horizon_years": 3,
+      "check_indicators": [
+        "生産能力指数",
+        "業種別生産性推移"
+      ],
+      "falsification_condition": "市場のシグナルを無視した硬直的な産業統制が強化された場合"
+    },
+    {
+      "school_id": "D_distribution",
+      "school_name": "分配・社会保障派",
+      "signal": "YELLOW",
+      "summary": "生産活動の成果が労働者の賃金や雇用へ適切に還元されているかを検証するため、生産動態と労働分配率の連動性を注視する必要がある。",
+      "key_assumptions": [
+        "製造業等の生産動態が雇用と賃金に波及すること",
+        "公正な分配が持続的成長の基盤であること"
+      ],
+      "expected_effects": [
+        "所得格差の是正につながる政策立案の基礎資料化"
+      ],
+      "side_effects_and_risks": [
+        "生産停滞が直接雇用者への分配悪化を招くリスク"
+      ],
+      "missing_data": [
+        "統計対象業種における賃金変動データ"
+      ],
+      "time_horizon_years": 2,
+      "check_indicators": [
+        "雇用者報酬の伸び率",
+        "生産動態と賃金の相関"
+      ],
+      "falsification_condition": "生産が拡大しているにもかかわらず労働分配率が低下し続ける場合"
+    }
+  ]
+}

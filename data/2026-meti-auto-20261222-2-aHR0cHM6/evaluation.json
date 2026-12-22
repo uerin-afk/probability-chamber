@@ -1,0 +1,126 @@
+{
+  "bill_id": "2026-meti-auto-20261222-2-aHR0cHM6",
+  "bill_title": "製造工業生産能力・稼働率指数(10月分)",
+  "source_agency": "METI",
+  "source_url": "https://www.meti.go.jp/statistics/tyo/iip/result-1.html",
+  "reference_period": "2026-12",
+  "submitted_at": "2026-12-22",
+  "status": "審議中",
+  "evaluated_at": "2026-12-22",
+  "model_name": "gemini-3.5-flash-lite",
+  "prompt_version": "v2.1-ministry-auto",
+  "schools": [
+    {
+      "school_id": "A_fiscal_discipline",
+      "school_name": "財政規律重視派",
+      "signal": "YELLOW",
+      "summary": "稼働率および生産能力の頭打ち傾向から、産業構造の効率性停滞が懸念される。無駄な補助金支出を避け、自律的な設備投資を促すべき。",
+      "key_assumptions": [
+        "生産能力指数の横ばいは民間部門の投資選別が進んでいる証拠である",
+        "財政支出による人工的な需要創出は非効率な設備を延命させる"
+      ],
+      "expected_effects": [
+        "非効率な設備の淘汰が進む",
+        "財政負担の抑制"
+      ],
+      "side_effects_and_risks": [
+        "一部基幹産業における一時的な供給力低下",
+        "投資マインドの冷え込みによる成長力鈍化"
+      ],
+      "missing_data": [
+        "企業別の投資収益率（ROIC）データ",
+        "老朽化設備の廃棄ペースの詳細"
+      ],
+      "time_horizon_years": 3,
+      "check_indicators": [
+        "民間設備投資の推移",
+        "製造工業生産能力指数のトレンド"
+      ],
+      "falsification_condition": "生産能力の停滞にもかかわらず民間設備投資が持続的に拡大し、全要素生産性が上昇した場合"
+    },
+    {
+      "school_id": "B_keynesian",
+      "school_name": "需要喚起重視派",
+      "signal": "RED",
+      "summary": "稼働率の低下と生産・出荷の前年同月比マイナスは実需の不足を示しており、財政出動による強力な有効需要の創出が急務である。",
+      "key_assumptions": [
+        "現在の稼働率低下は総需要の不足に起因する",
+        "適切な財政政策が企業の生産活動を即座に刺激する"
+      ],
+      "expected_effects": [
+        "製造業の稼働率上昇",
+        "在庫の適切な消化と生産活動の活発化"
+      ],
+      "side_effects_and_risks": [
+        "需要不足分野への過剰投資とリソースの固定化",
+        "財政赤字の拡大"
+      ],
+      "missing_data": [
+        "財別・品目別の最終需要の価格弾力性",
+        "セクター別の受注残データ"
+      ],
+      "time_horizon_years": 1,
+      "check_indicators": [
+        "製造工業稼働率指数",
+        "出荷指数および在庫率指数"
+      ],
+      "falsification_condition": "需要喚起策を実施せずとも自律的に稼働率と生産指数が急回復した場合"
+    },
+    {
+      "school_id": "C_market_reform",
+      "school_name": "市場機能重視派",
+      "signal": "YELLOW",
+      "summary": "鉄鋼や金属製品など特定業種での稼働率低下が目立っており、参入障壁や規制の緩和を通じた産業の新陳代謝と流動化が必要である。",
+      "key_assumptions": [
+        "業種間格差は市場メカニズムを通じた資源配分の見直しシグナルである",
+        "規制緩和が企業の自律的な生産性向上を導く"
+      ],
+      "expected_effects": [
+        "成長分野への労働および資本の円滑な移動",
+        "産業全体のトータルなコスト競争力強化"
+      ],
+      "side_effects_and_risks": [
+        "構造改革プロセスにおける一時的な失業や遊休資産の発生",
+        "伝統的素材産業の急激な縮小"
+      ],
+      "missing_data": [
+        "労働移動の摩擦係数を示すデータ",
+        "各業種間の資本移動コスト"
+      ],
+      "time_horizon_years": 5,
+      "check_indicators": [
+        "業種別稼働率のばらつき",
+        "新規参入企業数と事業撤退数"
+      ],
+      "falsification_condition": "市場の自動調整機能が完全に機能不全に陥り、構造改革なしでは経済全体の縮小が不可避であることが証明された場合"
+    },
+    {
+      "school_id": "D_distribution",
+      "school_name": "分配・社会保障派",
+      "signal": "RED",
+      "summary": "製造業の生産・出荷の低迷は雇用者の所得環境に悪影響を及ぼし、内需の基盤を揺るがすため、労働者への利益分配とセーフティネット強化が必要。",
+      "key_assumptions": [
+        "製造業の業況悪化はサプライチェーン全体の賃金水準に波及する",
+        "公正な富の分配が安定的な消費需要を生む"
+      ],
+      "expected_effects": [
+        "家計所得の下支え",
+        "サプライチェーン末端の労働環境改善"
+      ],
+      "side_effects_and_risks": [
+        "企業の固定費増大による一段の生産調整圧力",
+        "国際競争力の低下"
+      ],
+      "missing_data": [
+        "製造業末端の下請け企業における賃金動向",
+        "雇用者報酬の分配率の推移"
+      ],
+      "time_horizon_years": 2,
+      "check_indicators": [
+        "雇用者報酬の伸び率",
+        "製造業の就業者数と有効求人倍率"
+      ],
+      "falsification_condition": "分配政策への言及なしに、製造業の低迷から自律的に労働者の実質賃金と消費が大幅に改善した場合"
+    }
+  ]
+}
