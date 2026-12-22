@@ -2,9 +2,9 @@ name: Update Probability Chamber Bills
 
 on:
   schedule:
-    # 毎日 00:00 UTC（JST 09:00）に実行
-    - cron: "0 0 * * *"
-  workflow_dispatch: # GitHub画面から手動実行ボタンを出せる
+    # 毎月1日 00:00 UTC（JST 09:00）に実行
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
 
 permissions:
   contents: write # JSONのコミット用
