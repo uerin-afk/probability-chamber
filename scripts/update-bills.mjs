@@ -25,6 +25,12 @@ const MINISTRY_SOURCES = [
   }
 ];
 
+const BROWSER_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "ja,en-US;q=0.9,en;q=0.8"
+};
+
 const SYSTEM_PROMPT = `
 あなたは「確率の府（民間オープンアーカイブ）」のデータ生成エンジンです。
 国会法案ではなく、財務省（MOF）または経済産業省（METI）の公開データ（URLから取得した抜粋・基準年月・メモ）を起点に、制度・財源・実体経済の観点のみで4学派並立評価のJSONを出力してください。
@@ -82,7 +88,7 @@ async function discoverMinistryItems() {
   for (const src of MINISTRY_SOURCES) {
     try {
       const res = await fetch(src.listUrl, {
-        headers: { "User-Agent": "ProbabilityChamberBot/2.1 (+GitHub Actions)" },
+        headers:BROWSER_HEADERS,
         signal: AbortSignal.timeout(15000)
       });
       if (!res.ok) {
@@ -148,7 +154,7 @@ async function fetchSourceExcerpt(sourceUrl) {
   if (!sourceUrl) return "";
   try {
     const res = await fetch(sourceUrl, {
-      headers: { "User-Agent": "ProbabilityChamberBot/2.1 (+GitHub Actions)" },
+      headers: BROWSER_HEADERS,
       signal: AbortSignal.timeout(15000)
     });
     if (!res.ok) {
