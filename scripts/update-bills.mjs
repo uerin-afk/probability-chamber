@@ -6,9 +6,24 @@ const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
 const QUEUE_PATH = path.join(DATA_DIR, "queue.json");
 const MODEL_NAME = "gemini-3.5-flash-lite";
-const PROMPT_VERSION = "v2.0-ministry";
+const PROMPT_VERSION = "v2.1-ministry-auto";
 
 const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
+
+const MINISTRY_SOURCES = [
+  {
+    agency: "MOF",
+    listUrl: "https://www.mof.go.jp/policy/budget_tax/index.html",
+    prefix: "mof-auto",
+    keywords: ["税制", "予算", "国債", "財政", "補正", "統計"]
+  },
+  {
+    agency: "METI",
+    listUrl: "https://www.meti.go.jp/statistics/index.html",
+    prefix: "meti-auto",
+    keywords: ["鉱工業", "生産", "投資", "エネルギー", "中小企業", "貿易"]
+  }
+];
 
 const SYSTEM_PROMPT = `
 あなたは「確率の府（民間オープンアーカイブ）」のデータ生成エンジンです。
@@ -42,11 +57,98 @@ function stripHtmlToText(html) {
     .trim();
 }
 
+function extractLinks(html, baseUrl) {
+  const results = [];
+  const regex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const rawHref = match[1].trim();
+    const text = stripHtmlToText(match[2]).trim();
+    if (!text || text.length < 4 || rawHref.startsWith("#") || rawHref.startsWith("javascript:")) {
+      continue;
+    }
+    try {
+      const absUrl = new URL(rawHref, baseUrl).toString();
+      results.push({ title: text.slice(0, 120), url: absUrl });
+    } catch {
+      // 不正URLはスキップ
+    }
+  }
+  return results;
+}
+
+async function discoverMinistryItems() {
+  const discovered = [];
+  for (const src of MINISTRY_SOURCES) {
+    try {
+      const res = await fetch(src.listUrl, {
+        headers: { "User-Agent": "ProbabilityChamberBot/2.1 (+GitHub Actions)" },
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!res.ok) {
+        console.warn(`[discover] ${src.agency} list fetch failed: HTTP ${res.status}`);
+        continue;
+      }
+      const html = await res.text();
+      const links = extractLinks(html, src.listUrl);
+      const matched = links
+        .filter((l) => src.keywords.some((k) => l.title.includes(k)))
+        .slice(0, 3);
+
+      matched.forEach((item, idx) => {
+        const today = new Date().toISOString().slice(0, 10);
+        const slug = Buffer.from(item.url).toString("base64url").slice(0, 8);
+        discovered.push({
+          bill_id: `2026-${src.prefix}-${today.replace(/-/g, "")}-${idx + 1}-${slug}`,
+          bill_title: item.title,
+          source_agency: src.agency,
+          source_url: item.url,
+          reference_period: today.slice(0, 7),
+          submitted_at: today,
+          status: "審議中",
+          summary_note: `${src.agency}の公開一覧（${src.listUrl}）から自動検知した項目。`
+        });
+      });
+    } catch (err) {
+      console.warn(`[discover] ${src.agency} error: ${err.message}`);
+    }
+  }
+  return discovered;
+}
+
+async function syncMinistryQueue(queue, existingBills) {
+  const knownUrls = new Set([
+    ...queue.map((q) => q.source_url).filter(Boolean),
+    ...existingBills.map((b) => b.source_url).filter(Boolean)
+  ]);
+  const knownIds = new Set([
+    ...queue.map((q) => q.bill_id),
+    ...existingBills.map((b) => b.bill_id)
+  ]);
+
+  const candidates = await discoverMinistryItems();
+  let added = 0;
+  for (const c of candidates) {
+    if (knownUrls.has(c.source_url) || knownIds.has(c.bill_id)) continue;
+    queue.push(c);
+    knownUrls.add(c.source_url);
+    knownIds.add(c.bill_id);
+    added += 1;
+  }
+
+  if (added > 0) {
+    fs.writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + "\n", "utf8");
+    console.log(`[discover] Added ${added} new ministry item(s) to queue.json.`);
+  } else {
+    console.log("[discover] No new ministry items found.");
+  }
+}
+
 async function fetchSourceExcerpt(sourceUrl) {
   if (!sourceUrl) return "";
   try {
     const res = await fetch(sourceUrl, {
-      headers: { "User-Agent": "ProbabilityChamberBot/2.0 (+GitHub Actions)" },
+      headers: { "User-Agent": "ProbabilityChamberBot/2.1 (+GitHub Actions)" },
       signal: AbortSignal.timeout(15000)
     });
     if (!res.ok) {
@@ -213,6 +315,8 @@ async function main() {
   const existingBills = JSON.parse(fs.readFileSync(BILLS_JSON_PATH, "utf8"));
   const existingIds = new Set(existingBills.map((b) => b.bill_id));
   const queue = JSON.parse(fs.readFileSync(QUEUE_PATH, "utf8"));
+
+  await syncMinistryQueue(queue, existingBills);
 
   const targets = queue.filter((item) => !existingIds.has(item.bill_id));
   if (targets.length === 0) {
