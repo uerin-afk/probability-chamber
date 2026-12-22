@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>確率の府（民間オープンアーカイブ・試作版）</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --border: #d9e0e6;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --red-bg: #fde8e8;
+      --red-text: #b42318;
+      --yellow-bg: #fef3c7;
+      --yellow-text: #92400e;
+      --green-bg: #e6f4ea;
+      --green-text: #137333;
+      --accent: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #102a43;
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 3px solid #334e68;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: #bcccdc;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .toolbar input, .toolbar select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+    .toolbar input { flex: 1; min-width: 200px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f0f4f8;
+      font-size: 0.82rem;
+      color: #334e68;
+      white-space: nowrap;
+    }
+    td.center, th.center { text-align: center; }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    tbody tr:hover { background: #f8fafc; }
+
+    .bill-title { font-weight: 700; color: var(--accent); }
+    .bill-id { display: block; font-size: 0.78rem; color: var(--muted); font-family: monospace; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge.RED { background: var(--red-bg); color: var(--red-text); }
+    .badge.YELLOW { background: var(--yellow-bg); color: var(--yellow-text); }
+    .badge.GREEN { background: var(--green-bg); color: var(--green-text); }
+
+    .btn-back {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-back:hover { background: #f0f4f8; }
+
+    .meta-box {
+      padding: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-box h2 { margin: 0 0 8px; font-size: 1.3rem; }
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .schools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      padding: 18px;
+    }
+    .school-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fcfdfe;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .school-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .school-name { font-weight: 700; font-size: 0.95rem; }
+    .summary { font-size: 0.88rem; font-weight: 600; }
+    .section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+    }
+    li { margin-bottom: 3px; }
+
+    .sub-box { padding: 18px; }
+    .sub-box h3 { margin: 0 0 10px; font-size: 1rem; }
+    .missing-list {
+      background: #fff8f1;
+      border: 1px solid #f5d0a9;
+      border-radius: 6px;
+      padding: 12px 16px;
+    }
+
+    .hidden { display: none; }
+    .empty { text-align: center; padding: 30px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>確率の府（民間オープンアーカイブ・試作版）</h1>
+  <p>※公開法案を複数の経済・社会学派モデルで並立評価した記録です。決議権・党派性はありません。</p>
+</header>
+
+<div class="container">
+  <!-- 一覧画面 -->
+  <div id="list-view">
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="法案名・IDで検索..." />
+      <select id="status-filter">
+        <option value="all">すべてのステータス</option>
+        <option value="審議中">審議中</option>
+        <option value="成立済">成立済</option>
+        <option value="検証済">検証済</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>法案名（提出日）</th>
+            <th class="center">状態</th>
+            <th class="center">財政規律</th>
+            <th class="center">需要喚起</th>
+            <th class="center">市場機能</th>
+            <th class="center">分配持続</th>
+            <th class="center">検証期限</th>
+            <th class="center">欠損データ</th>
+          </tr>
+        </thead>
+        <tbody id="bill-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 詳細画面 -->
+  <div id="detail-view" class="hidden">
+    <button class="btn-back" onclick="showList()">← 法案一覧に戻る</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<script>
+  // ▼ ここを増やす・書き換えるだけで法案が追加されます ▼
+  const BILLS = [
+    {
+      bill_id: "2026-shugiin-003",
+      bill_title: "消費税減税法案（時限的・税率引き下げ）",
+      submitted_at: "2026-12-01",
+      status: "審議中",
+      evaluated_at: "2026-12-23",
+      model_name: "gemini-2.5-pro",
+      prompt_version: "v1.0",
+      schools: [
+        {
+          school_id: "A_fiscal_discipline",
+          school_name: "財政規律重視派",
+          signal: "RED",
+          summary: "安定財源を欠く減税は国債増発と社会保障財源の毀損を招き、金利上昇リスクを高める。",
+          key_assumptions: [
+            "代替財源（他税目の増税や歳出削減）が明記されていない",
+            "減税による税収自然増だけでは減収分を埋められない"
+          ],
+          expected_effects: [
+            "短期的な家計の税負担軽減（方向性: プラス）"
+          ],
+          side_effects_and_risks: [
+            "長期金利の上昇による国債利払い費の増大",
+            "「時限措置」が常態化し、元の税率に戻せなくなる政治リスク",
+            "財政信認の低下を通じた円安・輸入物価の上昇"
+          ],
+          missing_data: [
+            "減税幅に応じた年間減収額の政府公式試算",
+            "社会保障財源の不足分を補う具体的な代替財源リスト"
+          ],
+          time_horizon_years: 2,
+          check_indicators: [
+            "消費税収の減少額（前年度比）",
+            "10年国債利回り",
+            "基礎的財政収支（PB）"
+          ],
+          falsification_condition: "施行後2年以内に、他の税収（所得税・法人税等）の自然増だけで減収分が完全に相殺され、長期金利・PBが悪化しなかった場合、この警告（RED）は外れとする。"
+        },
+        {
+          school_id: "B_keynesian",
+          school_name: "需要喚起重視派",
+          signal: "GREEN",
+          summary: "全世帯に即効性のある可処分所得増をもたらし、個人消費と景気を直接押し上げる。",
+          key_assumptions: [
+            "事業者が減税分を販売価格に適切に反映（値下げ）する",
+            "供給制約が限定的で、消費増がそのまま実質GDPを押し上げる"
+          ],
+          expected_effects: [
+            "実質個人消費の拡大（方向性: プラス）",
+            "デフレマインドの払拭と実質賃金の押し上げ効果"
+          ],
+          side_effects_and_risks: [
+            "時限措置の終了直前に駆け込み需要と反動減が発生する",
+            "一部が貯蓄に回り、想定より消費に回らない可能性"
+          ],
+          missing_data: [
+            "価格転嫁（値下げ）の想定反映率"
+          ],
+          time_horizon_years: 2,
+          check_indicators: [
+            "実質個人消費（GDP統計）",
+            "消費者物価指数（食料・日用品）",
+            "家計の消費性向"
+          ],
+          falsification_condition: "施行後2年間の実質個人消費が横ばいまたはマイナスとなり、景気下支え効果が確認できない場合、この評価（GREEN）は外れとする。"
+        },
+        {
+          school_id: "C_market_reform",
+          school_name: "市場機能重視派",
+          signal: "YELLOW",
+          summary: "税率変更に伴うシステム改修や値札変更の事務コストが大きく、市場の摩擦を増やす。",
+          key_assumptions: [
+            "複数税率（標準税率・軽減税率）の複雑さが維持または拡大する"
+          ],
+          expected_effects: [
+            "消費の価格歪みが一時的に緩和される可能性"
+          ],
+          side_effects_and_risks: [
+            "POSレジ改修・経理処理・値付け変更にかかる膨大な民間事務コスト",
+            "値下げしない事業者（益税化・便乗維持）との不公平感",
+            "「減税前」の買い控えによる一時的な需要蒸発"
+          ],
+          missing_data: [
+            "中小事業者のシステム改修・事務負担コストの総額推計"
+          ],
+          time_horizon_years: 2,
+          check_indicators: [
+            "小売・飲食業の価格転嫁率調査",
+            "インボイス・税率変更に関する中小企業の事務負担調査"
+          ],
+          falsification_condition: "民間の事務負担が軽微であり、かつ大部分の品目で速やかに減税分が価格へ反映された場合、この懸念（YELLOW）は過剰だったとする。"
+        },
+        {
+          school_id: "D_distribution",
+          school_name: "分配・社会保障派",
+          signal: "YELLOW",
+          summary: "逆進性の緩和には効くが、高額消費者ほど減税額が大きくなるため分配効率は低い。",
+          key_assumptions: [
+            "社会保障の現物給付・現金給付の削減が伴わない"
+          ],
+          expected_effects: [
+            "低所得世帯の生活費負担の軽減（方向性: プラス）"
+          ],
+          side_effects_and_risks: [
+            "高所得者ほど絶対額として大きな減税メリットを受ける",
+            "将来的な社会保障サービス（医療・介護・年金）の縮小圧力"
+          ],
+          missing_data: [
+            "所得階層別の1世帯あたり減税メリット額の試算表"
+          ],
+          time_horizon_years: 2,
+          check_indicators: [
+            "所得階層別の家計負担率（消費税負担割合）",
+            "低所得世帯のエンゲル係数"
+          ],
+          falsification_condition: "減税後も社会保障給付が削られず、かつ低所得層の生活苦指標が明確に改善した場合は、効率性への懸念を外れとする。"
+        }
+      ]
+    },
+
+    {
+      bill_id: "2026-shugiin-001",
+      bill_title: "子育て世帯向け暫定給付金・拡充改正案（サンプル）",
+      submitted_at: "2026-10-15",
+      status: "審議中",
+      evaluated_at: "2026-12-23",
+      model_name: "gemini-2.5-pro",
+      prompt_version: "v1.0",
+      schools: [
+        {
+          school_id: "A_fiscal_discipline",
+          school_name: "財政規律重視派",
+          signal: "RED",
+          summary: "恒久財源の明記がなく、金利上昇局面での利払い費増大リスクが高い。",
+          key_assumptions: ["長期金利が緩やかに上昇する", "歳出削減の代替措置が実行されない"],
+          expected_effects: ["対象世帯の可処分所得を短期的に下支え（方向性: プラス）"],
+          side_effects_and_risks: ["国債発行額の増加による財政信認低下リスク", "他政策への財源圧迫"],
+          missing_data: ["施行後5年間の所要財源の正確な推計値"],
+          time_horizon_years: 3,
+          check_indicators: ["基礎的財政収支（PB）", "10年債利回り", "予算対比の実支出額"],
+          falsification_condition: "3年以内に税収自然増で支出増が相殺され、PBが悪化しない場合は警戒評価を外れとする。"
+        },
+        {
+          school_id: "B_keynesian",
+          school_name: "需要喚起重視派",
+          signal: "GREEN",
+          summary: "限界消費性向の高い層への直接給付であり、短期的な消費下支え効果が期待できる。",
+          key_assumptions: ["家計の貯蓄率上昇が限定的である", "供給制約による過熱インフレが起きない"],
+          expected_effects: ["個人消費と地域経済の短期的な押し上げ（方向性: プラス）"],
+          side_effects_and_risks: ["給付終了後の反動減", "一部が貯蓄に回る可能性"],
+          missing_data: ["対象世帯の所得分布データ"],
+          time_horizon_years: 2,
+          check_indicators: ["実質個人消費", "子育て世帯の家計消費支出"],
+          falsification_condition: "給付実施後1〜2年の実質個人消費が前年割れを続けた場合、有効評価を外れとする。"
+        },
+        {
+          school_id: "C_market_reform",
+          school_name: "市場機能重視派",
+          signal: "YELLOW",
+          summary: "直接給付自体は市場の価格形成を壊しにくいが、所得制限の設計次第で就労調整を招く。",
+          key_assumptions: ["所得制限の崖（急減点）が存在する"],
+          expected_effects: ["民間サービス需要の緩やかな維持"],
+          side_effects_and_risks: ["境界線付近での労働時間抑制（就労調整）"],
+          missing_data: ["所得制限付近の対象者数推計"],
+          time_horizon_years: 3,
+          check_indicators: ["共働き世帯の平均労働時間", "境界所得層の就業率"],
+          falsification_condition: "施行後に境界所得層の就労調整が確認されない場合、この懸念は外れとする。"
+        },
+        {
+          school_id: "D_distribution",
+          school_name: "分配・社会保障派",
+          signal: "GREEN",
+          summary: "子育て世帯の現金負担を即座に緩和し、低所得層の貧困率改善に寄与する。",
+          key_assumptions: ["申請手続きが複雑でなく捕捉率が高い"],
+          expected_effects: ["子どもの相対的貧困率の改善（方向性: 改善）"],
+          side_effects_and_risks: ["非該当の単身低所得層との不公平感"],
+          missing_data: ["申請漏れ想定率（予想捕捉率）"],
+          time_horizon_years: 3,
+          check_indicators: ["子どもの相対的貧困率", "給付金の実際の申請・支給率"],
+          falsification_condition: "3年後の子どもの貧困率が横ばいまたは悪化した場合は評価を外れとする。"
+        }
+      ]
+    },
+    {
+      bill_id: "2026-shugiin-002",
+      bill_title: "特定業種における参入規制緩和法案（サンプル）",
+      submitted_at: "2026-11-02",
+      status: "成立済",
+      evaluated_at: "2026-12-23",
+      model_name: "gemini-2.5-pro",
+      prompt_version: "v1.0",
+      schools: [
+        {
+          school_id: "A_fiscal_discipline",
+          school_name: "財政規律重視派",
+          signal: "GREEN",
+          summary: "追加の恒久歳出を伴わず、民間投資の促進による税収増が期待できる。",
+          key_assumptions: ["規制緩和に伴う新たな監督コストが増大しない"],
+          expected_effects: ["財政負担ゼロでの経済活性化"],
+          side_effects_and_risks: ["事故・トラブル時の事後救済コスト"],
+          missing_data: [],
+          time_horizon_years: 5,
+          check_indicators: ["関連業種の法人税収", "監督官庁の予算推移"],
+          falsification_condition: "事後対応の公費負担が税収増を上回った場合は外れとする。"
+        },
+        {
+          school_id: "B_keynesian",
+          school_name: "需要喚起重視派",
+          signal: "YELLOW",
+          summary: "投資機会は増えるが、既存事業者の賃下げ圧力や雇用縮小と相殺される可能性がある。",
+          key_assumptions: ["需要全体のパイがすぐには拡大しない"],
+          expected_effects: ["新規設備投資の増加"],
+          side_effects_and_risks: ["価格競争による実質賃金の下押し"],
+          missing_data: ["対象業種の労働分配率データ"],
+          time_horizon_years: 3,
+          check_indicators: ["業種別の設備投資額", "平均実質賃金"],
+          falsification_condition: "投資と賃金の両方が明確に上昇した場合は懸念を外れとする。"
+        },
+        {
+          school_id: "C_market_reform",
+          school_name: "市場機能重視派",
+          signal: "GREEN",
+          summary: "新規参入の障壁が下がり、生産性向上と消費者価格の低下につながる。",
+          key_assumptions: ["既存勢力による実質的な排除が行われない"],
+          expected_effects: ["新規参入企業数の増加", "サービス価格の適正化"],
+          side_effects_and_risks: ["非効率事業者の退出に伴う一時的摩擦"],
+          missing_data: [],
+          time_horizon_years: 3,
+          check_indicators: ["新規参入数", "消費者物価指数（対象品目）"],
+          falsification_condition: "3年以内に新規参入がほとんど増えない場合は評価を外れとする。"
+        },
+        {
+          school_id: "D_distribution",
+          school_name: "分配・社会保障派",
+          signal: "RED",
+          summary: "過疎地や弱者向けのサービス維持義務が弱まり、地域間格差が拡大する懸念がある。",
+          key_assumptions: ["不採算エリアからの撤退が自由になる"],
+          expected_effects: ["都市部での利便性向上"],
+          side_effects_and_risks: ["地方・低所得層でのサービス難民化"],
+          missing_data: ["不採算地域の利用者数と代替手段の有無"],
+          time_horizon_years: 3,
+          check_indicators: ["地方部の事業者撤退数", "地域別サービス利用コスト"],
+          falsification_condition: "地方部のサービス維持率が悪化しない場合は警告を外れとする。"
+        }
+      ]
+    }
+  ];
+
+  const SIGNAL_ICON = { RED: "🔴 RED", YELLOW: "🟡 YELLOW", GREEN: "🟢 GREEN" };
+
+  function getMissingAll(bill) {
+    const set = new Set();
+    bill.schools.forEach(s => s.missing_data.forEach(m => set.add(m)));
+    return Array.from(set);
+  }
+
+  function renderList() {
+    const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+    const status = document.getElementById("status-filter").value;
+    const tbody = document.getElementById("bill-table-body");
+
+    const filtered = BILLS.filter(b => {
+      const matchStatus = status === "all" || b.status === status;
+      const matchText = b.bill_title.toLowerCase().includes(keyword) || b.bill_id.toLowerCase().includes(keyword);
+      return matchStatus && matchText;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty">該当する法案がありません。</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(bill => {
+      const byId = {};
+      bill.schools.forEach(s => byId[s.school_id] = s.signal);
+      const minHorizon = Math.min(...bill.schools.map(s => s.time_horizon_years));
+      const baseYear = parseInt(bill.evaluated_at.slice(0, 4), 10);
+      const missingCount = getMissingAll(bill).length;
+
+      return `
+        <tr onclick="showDetail('${bill.bill_id}')">
+          <td>
+            <span class="bill-title">${bill.bill_title}</span>
+            <span class="bill-id">${bill.bill_id} / 提出: ${bill.submitted_at}</span>
+          </td>
+          <td class="center">${bill.status}</td>
+          <td class="center"><span class="badge ${byId.A_fiscal_discipline}">${SIGNAL_ICON[byId.A_fiscal_discipline]}</span></td>
+          <td class="center"><span class="badge ${byId.B_keynesian}">${SIGNAL_ICON[byId.B_keynesian]}</span></td>
+          <td class="center"><span class="badge ${byId.C_market_reform}">${SIGNAL_ICON[byId.C_market_reform]}</span></td>
+          <td class="center"><span class="badge ${byId.D_distribution}">${SIGNAL_ICON[byId.D_distribution]}</span></td>
+          <td class="center">${baseYear + minHorizon}年〜</td>
+          <td class="center">${missingCount}件</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function showDetail(billId) {
+    const bill = BILLS.find(b => b.bill_id === billId);
+    if (!bill) return;
+
+    const missingAll = getMissingAll(bill);
+
+    const html = `
+      <div class="card">
+        <div class="meta-box">
+          <h2>${bill.bill_title}</h2>
+          <div class="meta-grid">
+            <span>ID: <code>${bill.bill_id}</code></span>
+            <span>提出日: ${bill.submitted_at}</span>
+            <span>状態: ${bill.status}</span>
+            <span>評価日: ${bill.evaluated_at}</span>
+            <span>モデル: ${bill.model_name}</span>
+            <span>プロンプト版: ${bill.prompt_version}</span>
+          </div>
+        </div>
+
+        <div class="schools-grid">
+          ${bill.schools.map(s => `
+            <div class="school-card">
+              <div class="school-header">
+                <span class="school-name">${s.school_name}</span>
+                <span class="badge ${s.signal}">${SIGNAL_ICON[s.signal]}</span>
+              </div>
+              <div class="summary">${s.summary}</div>
+              <div>
+                <div class="section-label">前提条件</div>
+                <ul>${s.key_assumptions.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <div class="section-label">期待効果</div>
+                <ul>${s.expected_effects.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <div class="section-label">副作用・リスク</div>
+                <ul>${s.side_effects_and_risks.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="card sub-box">
+        <h3>法案に足りないデータ（欠損データ一覧）</h3>
+        ${missingAll.length
+          ? `<div class="missing-list"><ul>${missingAll.map(m => `<li>${m}</li>`).join("")}</ul></div>`
+          : `<p style="color:var(--muted); margin:0;">指摘された欠損データはありません。</p>`}
+      </div>
+
+      <div class="card sub-box">
+        <h3>事後検証（答え合わせ）条件</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>学派</th>
+              <th class="center">判定期間</th>
+              <th>確認する指標</th>
+              <th>外れ判定の条件（反証条件）</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bill.schools.map(s => `
+              <tr>
+                <td><strong>${s.school_name}</strong></td>
+                <td class="center">${s.time_horizon_years}年後</td>
+                <td>${s.check_indicators.join(" / ")}</td>
+                <td>${s.falsification_condition}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById("detail-content").innerHTML = html;
+    document.getElementById("list-view").classList.add("hidden");
+    document.getElementById("detail-view").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function showList() {
+    document.getElementById("detail-view").classList.add("hidden");
+    document.getElementById("list-view").classList.remove("hidden");
+  }
+
+  document.getElementById("search-input").addEventListener("input", renderList);
+  document.getElementById("status-filter").addEventListener("change", renderList);
+
+  renderList();
+</script>
+</body>
+</html>
