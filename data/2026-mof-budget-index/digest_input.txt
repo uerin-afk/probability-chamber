@@ -1,5 +1,5 @@
-財務省の予算・決算、関税制度、財政投融資、財務省所管予算等のポータルおよび下層目次情報。令和7年度決算や令和9年度概算要求・要望額（「強く豊かな日本」投資枠等）、財政融資資金運用計画・現在高、関税率改正答申、財務書類開示などの公開項目とリンク案内がまとめられている。
-主要数値: 令和8年11月末（財政融資資金現在高および産業投資現在高の集計時点） / 令和9年度（一般会計概算要求・要望額、関税率改正等の対象年度） / 令和7年度（決算説明および国会提出の対象年度） / 令和8年度（財政融資資金運用計画の一部変更等の対象年度）
-既知の欠損候補: [別PDF/表あり] 令和9年度一般会計概算要求・要望額および『「強く豊かな日本」投資枠』の具体的な金額・施策内訳 / [別PDF/表あり] 財政融資資金現在高および産業投資現在高（令和8年11月末時点）の確定残高数値 / [別PDF/表あり] 財務省の決算検査報告掲記事項是正処理状況や各財務書類の明細データ / [未公表/未定] 令和9年度一般会計予算の政府案および成立額（掲載時点では概算要求・要望段階）
+財務省の予算・決算ポータルおよび下層ページであり、毎年度の予算・決算情報への案内、令和7年度決算の国会提出プロセス（令和8年11月20日提出）や決算説明資料の構成、令和9年度概算要求関係資料へのリンクなどが掲載されている。
+主要数値: 令和7年度決算 国会提出日: 令和8年11月20日 / 令和7年度決算 歳入歳出主計簿締切日: 令和8年7月31日 / 令和7年度決算 会計検査院送付日: 令和8年9月1日 / 会計検査院による令和7年度決算検査報告の内閣送付日: 令和8年11月5日
+既知の欠損候補: [別PDF/表あり] 令和7年度一般会計・特別会計・政府関係機関の歳入歳出決算額および内訳数値 / [別PDF/表あり] 令和9年度一般会計概算要求・要望額および「強く豊かな日本」投資枠等の具体的な所要額 / [未公表/未定] 令和8年度決算の詳細データ（対象ページ時点では未掲載）
 見出し: 予算・決算（国のお金の使い道） / 注目情報 / 毎年度の予算・決算 / わが国の財政状況 / 財政状況の報告 / 予算トピックス
-参照リンク: 予算・決算 (https://www.mof.go.jp/policy/budget/index.html) / 関税制度 (https://www.mof.go.jp/policy/customs_tariff/index.html) / 財政投融資 (https://www.mof.go.jp/policy/filp/index.html) / 財務省の予算・決算 (https://www.mof.go.jp/about_mof/mof_budget/index.htm) / 財政を知る、考える (https://www.mof.go.jp/public_relations/zaisei_kyouiku/index.html) / 予算・決算 (https://www.mof.go.jp/statistics/)
+参照リンク: 予算・決算 (https://www.mof.go.jp/policy/budget/index.html) / 財政投融資 (https://www.mof.go.jp/policy/filp/index.html) / 財務省の予算・決算 (https://www.mof.go.jp/about_mof/mof_budget/index.htm) / 財政を知る、考える (https://www.mof.go.jp/public_relations/zaisei_kyouiku/index.html) / 予算・決算 (https://www.mof.go.jp/statistics/) / 令和７年度決算の説明 (https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2025/ke_setsumei07.html)
