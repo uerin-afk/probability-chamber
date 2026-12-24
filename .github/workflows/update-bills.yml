@@ -43,6 +43,7 @@ jobs:
             echo "No new bills to commit."
           else
             git commit -m "chore(data): add evaluated bills archive [skip ci]"
+            git pull --rebase origin main
             git push
           fi
 
