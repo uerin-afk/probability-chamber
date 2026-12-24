@@ -1,0 +1,114 @@
+{
+  "bill_id": "2026-mof-tax-policy",
+  "bill_title": "財務省 税制（下層追跡）",
+  "source_agency": "MOF",
+  "source_url": "https://www.mof.go.jp/policy/tax_policy/index.html",
+  "reference_period": "2026-12",
+  "submitted_at": "2026-12-24",
+  "status": "取得失敗",
+  "evaluated_at": "2026-12-24",
+  "model_name": "gemini-4-carbon",
+  "prompt_version": "v3.0-digest-only",
+  "schools": [
+    {
+      "school_id": "A_fiscal_discipline",
+      "school_name": "財政規律重視派",
+      "signal": "RED",
+      "summary": "一次資料が取得失敗（HTTP 404）であり、税制改正に伴う増減収試算や恒久財源の裏付けが一切確認できないため、財政規律の観点から承認不可。",
+      "key_assumptions": [
+        "歳入変動を伴う制度変更には明確な財源確保の提示が不可欠であること"
+      ],
+      "expected_effects": [
+        "評価不能（一次データ欠損のため税収への影響方向性が不明）"
+      ],
+      "side_effects_and_risks": [
+        "財源の裏付けなき減税や租税特別措置の延長が潜在している場合、基礎的財政収支が悪化するリスク"
+      ],
+      "missing_data": [
+        "税制改正項目ごとの平年度・初年度の増減収見込額（別表等の確定数値）",
+        "減収が生じる場合の代替財源および前提条件の注記"
+      ],
+      "time_horizon_years": 1,
+      "check_indicators": [
+        "一般会計税収実績",
+        "基礎的財政収支（プライマリーバランス）"
+      ],
+      "falsification_condition": "再取得された公式資料において、税収中立または純増収となる確定試算と法的根拠が確認された場合。"
+    },
+    {
+      "school_id": "B_keynesian",
+      "school_name": "需要喚起重視派",
+      "signal": "YELLOW",
+      "summary": "情報取得失敗により、家計可処分所得や企業投資を刺激する減税規模なのか、総需要を抑制する増税なのか判定不能なため保留。",
+      "key_assumptions": [
+        "税制を通じた有効需要への波及効果は、ネットの減税・増税規模と対象層の限界消費性向に依存すること"
+      ],
+      "expected_effects": [
+        "評価不能（マクロ経済に対する財政インパルスが算出不可）"
+      ],
+      "side_effects_and_risks": [
+        "需給ギャップの状況を無視した実質的な負担増が含まれていた場合、民間消費や設備投資を冷え込ませるリスク"
+      ],
+      "missing_data": [
+        "マクロの純増減税規模を示す確定数値・別表",
+        "政策効果試算における経済成長率や乗数の前提条件"
+      ],
+      "time_horizon_years": 2,
+      "check_indicators": [
+        "実質民間最終消費支出",
+        "実質民間企業設備投資"
+      ],
+      "falsification_condition": "公開資料の別表から需要不足を補う十分な規模の減税措置が確認され、実体経済へのプラス寄与が見込める場合。"
+    },
+    {
+      "school_id": "C_market_reform",
+      "school_name": "市場機能重視派",
+      "signal": "YELLOW",
+      "summary": "対象ページが欠損しており、課税ベースの拡大と税率引き下げによる中立性向上か、特定産業保護の歪み拡大か検証できないため警戒。",
+      "key_assumptions": [
+        "税制は資源配分に対して中立・簡素であるべきで、裁量的な租税特別措置は極力排除されるべきであること"
+      ],
+      "expected_effects": [
+        "評価不能（労働供給や資本コストへの限界的な影響が不明）"
+      ],
+      "side_effects_and_risks": [
+        "透明性を欠く複雑な優遇税制の温存・新設により、市場の価格メカニズムや企業の退出・参入が歪められるリスク"
+      ],
+      "missing_data": [
+        "法人・所得・消費課税の具体的な制度変更内容と適用税率の別表",
+        "租税特別措置の適用条件・期限および政策コストの注記"
+      ],
+      "time_horizon_years": 3,
+      "check_indicators": [
+        "民間企業の資本収益率（ROIC等）",
+        "租税特別措置による減収総額の推移"
+      ],
+      "falsification_condition": "公式文書により、歪みを生む特別措置の整理合理化および限界税率の引き下げが明確に確認された場合。"
+    },
+    {
+      "school_id": "D_distribution",
+      "school_name": "分配・社会保障派",
+      "signal": "YELLOW",
+      "summary": "資料未取得により、所得階層別の負担変化や逆進性対策、社会保障財源との連動性が一切不明であるため評価保留。",
+      "key_assumptions": [
+        "税制は垂直的・水平的公平性を担保し、低所得層の生活防衛および社会保障の持続可能性に寄与すべきであること"
+      ],
+      "expected_effects": [
+        "評価不能（所得再分配機能への影響が検証不可）"
+      ],
+      "side_effects_and_risks": [
+        "金融所得や高所得層への優遇、あるいは消費課税等の逆進的負担増が紛れ込み、格差が拡大するリスク"
+      ],
+      "missing_data": [
+        "所得階級別・世帯類型別の税負担増減を示す試算表",
+        "社会保障財源への充当関係および給付付き税額控除等の前提条件注記"
+      ],
+      "time_horizon_years": 3,
+      "check_indicators": [
+        "再分配後のジニ係数",
+        "所得分位別の実効税負担率"
+      ],
+      "falsification_condition": "確定資料において、応能負担の強化と低中所得層への実質的な負担軽減措置が数値とともに確認された場合。"
+    }
+  ]
+}
