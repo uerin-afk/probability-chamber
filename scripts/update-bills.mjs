@@ -6,7 +6,7 @@ const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
 const QUEUE_PATH = path.join(DATA_DIR, "queue.json");
 const MODEL_NAME = "gemini-4-carbon";
-const PROMPT_VERSION = "v2.2-ministry-auto";
+const PROMPT_VERSION = "v2.2-ministry-auto"; // ← v2.1から1つ上げた
 const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
 
 const MINISTRY_SOURCES = [
@@ -45,6 +45,7 @@ const SYSTEM_PROMPT = `
 4. signal は必ず "RED" / "YELLOW" / "GREEN" のいずれかにすること。
 5. falsification_condition（反証条件）と time_horizon_years（整数）を必ず入れること。
 6. source_agency は "MOF" / "METI" / "BOTH" のいずれかにすること。
+7. missing_data は類似・重複する項目を統合し、各学派につき最大2〜3件の決定的な一次データの欠損のみ列挙すること。
 `.trim();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
