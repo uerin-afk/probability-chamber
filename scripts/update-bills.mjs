@@ -9,6 +9,72 @@ const MODEL_NAME = "gemini-4-carbon";
 const PROMPT_VERSION = "v2.2-ministry-auto"; // ← v2.1から1つ上げた
 const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
 
+const DIGEST_URL =
+  process.env.DIGEST_JSON_URL ||
+  "https://raw.githubusercontent.com/uerin-afk/probability-chamber-digest/main/data/digest.json";
+
+function normalizeDigestItem(item) {
+  const figures = Array.isArray(item.key_figures) ? item.key_figures : [];
+  const gaps = Array.isArray(item.known_gaps) ? item.known_gaps : [];
+  const extraParts = [
+    item.summary_note || "",
+    figures.length ? `主要数値メモ: ${figures.join(" / ")}` : "",
+    gaps.length ? `既知の欠損候補: ${gaps.join(" / ")}` : "",
+  ].filter(Boolean);
+
+  return {
+    bill_id: item.bill_id,
+    bill_title: item.bill_title,
+    source_agency: item.source_agency || "BOTH",
+    source_url: item.source_url || "",
+    reference_period: item.reference_period || "",
+    submitted_at: item.submitted_at || new Date().toISOString().slice(0, 10),
+    status: item.status || "審議中",
+    summary_note: extraParts.join(" | "),
+  };
+}
+
+async function fetchRemoteDigest() {
+  if (!DIGEST_URL) return [];
+  try {
+    const res = await fetch(DIGEST_URL, {
+      headers: BROWSER_HEADERS,
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) {
+      console.warn(`[digest] fetch failed: HTTP ${res.status}`);
+      return [];
+    }
+    const data = await res.json();
+    if (!Array.isArray(data)) {
+      console.warn("[digest] invalid format: expected array");
+      return [];
+    }
+    return data.filter((d) => d && d.bill_id && d.bill_title).map(normalizeDigestItem);
+  } catch (err) {
+    console.warn(`[digest] fetch error: ${err.message}`);
+    return [];
+  }
+}
+
+function mergeQueues(localQueue, remoteItems) {
+  const merged = [...localQueue];
+  const seenIds = new Set(localQueue.map((q) => q.bill_id).filter(Boolean));
+  const seenUrls = new Set(localQueue.map((q) => q.source_url).filter(Boolean));
+
+  let added = 0;
+  for (const item of remoteItems) {
+    if (seenIds.has(item.bill_id)) continue;
+    if (item.source_url && seenUrls.has(item.source_url)) continue;
+    merged.push(item);
+    seenIds.add(item.bill_id);
+    if (item.source_url) seenUrls.add(item.source_url);
+    added += 1;
+  }
+  console.log(`[digest] Merged ${added} remote item(s) into queue.`);
+  return merged;
+}
+
 const MINISTRY_SOURCES = [
   {
     agency: "MOF",
