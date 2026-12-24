@@ -25,7 +25,6 @@
       --both-bg: #e2e8f0;
       --both-text: #1e293b;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -34,37 +33,37 @@
       color: var(--text);
       line-height: 1.5;
     }
-
     header {
       background: #102a43;
       color: #fff;
       padding: 18px 20px;
       border-bottom: 3px solid #334e68;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      letter-spacing: 0.03em;
-    }
-    header p {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      color: #bcccdc;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
-    }
-
-    .toolbar {
+    header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.03em; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; color: #bcccdc; }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px 48px; }
+    .version-tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
-      align-items: center;
     }
+    .tab-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: #102a43;
+      color: #ffffff;
+      border-color: #102a43;
+    }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
     .toolbar input, .toolbar select {
       padding: 8px 12px;
       border: 1px solid var(--border);
@@ -73,7 +72,6 @@
       font-size: 0.9rem;
     }
     .toolbar input { flex: 1; min-width: 200px; }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -81,35 +79,14 @@
       overflow: hidden;
       margin-bottom: 20px;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      background: #f0f4f8;
-      font-size: 0.8rem;
-      color: #334e68;
-      white-space: nowrap;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #f0f4f8; font-size: 0.8rem; color: #334e68; white-space: nowrap; }
     td.center, th.center { text-align: center; }
-
-    tbody tr {
-      cursor: pointer;
-      transition: background 0.15s;
-    }
+    tbody tr { cursor: pointer; transition: background 0.15s; }
     tbody tr:hover { background: #f8fafc; }
-
     .bill-title { font-weight: 700; color: var(--accent); }
     .bill-id { display: block; font-size: 0.76rem; color: var(--muted); font-family: monospace; }
-
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -122,7 +99,6 @@
     .badge.RED { background: var(--red-bg); color: var(--red-text); }
     .badge.YELLOW { background: var(--yellow-bg); color: var(--yellow-text); }
     .badge.GREEN { background: var(--green-bg); color: var(--green-text); }
-
     .agency-badge {
       display: inline-block;
       padding: 2px 8px;
@@ -134,15 +110,8 @@
     .agency-badge.MOF { background: var(--mof-bg); color: var(--mof-text); }
     .agency-badge.METI { background: var(--meti-bg); color: var(--meti-text); }
     .agency-badge.BOTH { background: var(--both-bg); color: var(--both-text); }
-
-    .source-link {
-      font-size: 0.82rem;
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-all;
-    }
+    .source-link { font-size: 0.82rem; color: var(--accent); text-decoration: none; word-break: break-all; }
     .source-link:hover { text-decoration: underline; }
-
     .btn-back {
       display: inline-block;
       margin-bottom: 14px;
@@ -154,28 +123,10 @@
       font-size: 0.9rem;
     }
     .btn-back:hover { background: #f0f4f8; }
-
-    .meta-box {
-      padding: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .meta-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
+    .meta-box { padding: 18px; border-bottom: 1px solid var(--border); }
+    .meta-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
     .meta-box h2 { margin: 0; font-size: 1.3rem; }
-    .meta-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      align-items: center;
-    }
-
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; color: var(--muted); align-items: center; }
     .schools-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -201,323 +152,314 @@
     }
     .school-name { font-weight: 700; font-size: 0.95rem; }
     .summary { font-size: 0.88rem; font-weight: 600; }
-    .section-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.84rem;
-    }
+    .section-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    ul { margin: 0; padding-left: 18px; font-size: 0.84rem; }
     li { margin-bottom: 3px; }
-
     .sub-box { padding: 18px; }
     .sub-box h3 { margin: 0 0 10px; font-size: 1rem; }
-    .missing-list {
-      background: #fff8f1;
-      border: 1px solid #f5d0a9;
-      border-radius: 6px;
-      padding: 12px 16px;
-    }
-
+    .missing-list { background: #fff8f1; border: 1px solid #f5d0a9; border-radius: 6px; padding: 12px 16px; }
     .hidden { display: none; }
     .empty { text-align: center; padding: 30px; color: var(--muted); }
-    .error-box {
-      background: var(--red-bg);
-      color: var(--red-text);
-      padding: 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
+    .error-box { background: var(--red-bg); color: var(--red-text); padding: 16px; border-radius: 8px; font-size: 0.9rem; }
   </style>
 </head>
 <body>
-
-<header>
-  <h1>確率の府（民間オープンアーカイブ）</h1>
-  <p>※財務省・経済産業省などの公開データを複数の経済・社会学派モデルで並立評価した記録です。</p>
-</header>
-
-<div class="container">
-  <!-- 一覧画面 -->
-  <div id="list-view">
-    <div class="toolbar">
-      <input type="text" id="search-input" placeholder="タイトル・ID・基準期間で検索..." />
-      <select id="agency-filter">
-        <option value="all">すべての省庁</option>
-        <option value="MOF">MOF（財務省）</option>
-        <option value="METI">METI（経産省）</option>
-        <option value="BOTH">BOTH（両省）</option>
-      </select>
-      <select id="status-filter">
-        <option value="all">すべてのステータス</option>
-        <option value="審議中">審議中</option>
-        <option value="成立済">成立済</option>
-        <option value="検証済">検証済</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <table>
-        <thead>
-          <tr>
-            <th>項目名（ID / 提出日）</th>
-            <th class="center">省庁</th>
-            <th class="center">基準期間</th>
-            <th>出典URL</th>
-            <th class="center">状態</th>
-            <th class="center">財政規律</th>
-            <th class="center">需要喚起</th>
-            <th class="center">市場機能</th>
-            <th class="center">分配持続</th>
-            <th class="center">検証期限</th>
-            <th class="center">欠損</th>
-          </tr>
-        </thead>
-        <tbody id="bill-table-body">
-          <tr><td colspan="11" class="empty">データを読み込み中...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- 詳細画面 -->
-  <div id="detail-view" class="hidden">
-    <button class="btn-back" onclick="showList()">← 一覧に戻る</button>
-    <div id="detail-content"></div>
-  </div>
-</div>
-
-<script>
-  let BILLS = [];
-  const SIGNAL_ICON = { RED: "🔴 RED", YELLOW: "🟡 YELLOW", GREEN: "🟢 GREEN" };
-  const AGENCY_LABEL = {
-    MOF: "MOF（財務省）",
-    METI: "METI（経産省）",
-    BOTH: "BOTH（両省）"
-  };
-
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function safeUrl(url) {
-    try {
-      const parsed = new URL(url);
-      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-        return parsed.toString();
-      }
-    } catch {}
-    return "";
-  }
-
-  function getMissingAll(bill) {
-    const set = new Set();
-    (bill.schools || []).forEach(s => (s.missing_data || []).forEach(m => set.add(m)));
-    return Array.from(set);
-  }
-
-  function renderBadge(signal) {
-    const safeSignal = ["RED", "YELLOW", "GREEN"].includes(signal) ? signal : "";
-    if (!safeSignal) return `<span>-</span>`;
-    return `<span class="badge ${safeSignal}">${SIGNAL_ICON[safeSignal]}</span>`;
-  }
-
-  function renderAgencyBadge(agency) {
-    const code = ["MOF", "METI", "BOTH"].includes(agency) ? agency : "BOTH";
-    return `<span class="agency-badge ${code}">${escapeHtml(AGENCY_LABEL[code])}</span>`;
-  }
-
-  function renderSourceLink(url) {
-    const valid = safeUrl(url);
-    if (!valid) return `<span style="color:var(--muted);">-</span>`;
-    const shortLabel = valid.replace(/^https?:\/\//, "").slice(0, 32) + (valid.length > 40 ? "…" : "");
-    return `<a class="source-link" href="${escapeHtml(valid)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(shortLabel)} ↗</a>`;
-  }
-
-  function renderList() {
-    const keyword = document.getElementById("search-input").value.trim().toLowerCase();
-    const agency = document.getElementById("agency-filter").value;
-    const status = document.getElementById("status-filter").value;
-    const tbody = document.getElementById("bill-table-body");
-
-    const filtered = BILLS.filter(b => {
-      const bAgency = b.source_agency || "BOTH";
-      const matchAgency = agency === "all" || bAgency === agency;
-      const matchStatus = status === "all" || b.status === status;
-      const hay = [b.bill_title, b.bill_id, b.reference_period, bAgency].join(" ").toLowerCase();
-      const matchText = hay.includes(keyword);
-      return matchAgency && matchStatus && matchText;
-    });
-
-    if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="11" class="empty">該当するデータがありません。</td></tr>`;
-      return;
-    }
-
-    tbody.innerHTML = filtered.map(bill => {
-      const byId = {};
-      (bill.schools || []).forEach(s => byId[s.school_id] = s.signal);
-      const horizons = (bill.schools || []).map(s => Number(s.time_horizon_years) || 0).filter(n => n > 0);
-      const minHorizon = horizons.length ? Math.min(...horizons) : 0;
-      const baseYear = parseInt((bill.evaluated_at || "").slice(0, 4), 10);
-      const horizonLabel = (baseYear && minHorizon) ? `${baseYear + minHorizon}年〜` : "-";
-      const missingCount = getMissingAll(bill).length;
-
-      return `
-        <tr onclick="showDetail('${escapeHtml(bill.bill_id)}')">
-          <td>
-            <span class="bill-title">${escapeHtml(bill.bill_title)}</span>
-            <span class="bill-id">${escapeHtml(bill.bill_id)} / ${escapeHtml(bill.submitted_at || "-")}</span>
-          </td>
-          <td class="center">${renderAgencyBadge(bill.source_agency)}</td>
-          <td class="center">${escapeHtml(bill.reference_period || "-")}</td>
-          <td>${renderSourceLink(bill.source_url)}</td>
-          <td class="center">${escapeHtml(bill.status || "-")}</td>
-          <td class="center">${renderBadge(byId.A_fiscal_discipline)}</td>
-          <td class="center">${renderBadge(byId.B_keynesian)}</td>
-          <td class="center">${renderBadge(byId.C_market_reform)}</td>
-          <td class="center">${renderBadge(byId.D_distribution)}</td>
-          <td class="center">${horizonLabel}</td>
-          <td class="center">${missingCount}件</td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  function showDetail(billId) {
-    const bill = BILLS.find(b => b.bill_id === billId);
-    if (!bill) return;
-
-    const missingAll = getMissingAll(bill);
-    const validUrl = safeUrl(bill.source_url);
-
-    const html = `
+  <header>
+    <h1>確率の府（民間オープンアーカイブ）</h1>
+    <p>※財務省・経済産業省などの公開データを複数の経済・社会学派モデルで並立評価した記録です。</p>
+  </header>
+  <div class="container">
+    <!-- 一覧画面 -->
+    <div id="list-view">
+      <div class="version-tabs">
+        <button id="tab-latest" class="tab-btn active" type="button" onclick="setVersionTab('latest')">
+          最新（v3 / digest経由）
+        </button>
+        <button id="tab-archive" class="tab-btn" type="button" onclick="setVersionTab('archive')">
+          旧アーカイブ（v2系）
+        </button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="タイトル・ID・基準期間で検索..." />
+        <select id="agency-filter">
+          <option value="all">すべての省庁</option>
+          <option value="MOF">MOF（財務省）</option>
+          <option value="METI">METI（経産省）</option>
+          <option value="BOTH">BOTH（両省）</option>
+        </select>
+        <select id="status-filter">
+          <option value="all">すべてのステータス</option>
+          <option value="審議中">審議中</option>
+          <option value="成立済">成立済</option>
+          <option value="検証済">検証済</option>
+          <option value="要約済">要約済</option>
+          <option value="自動抽出済">自動抽出済</option>
+          <option value="公表済">公表済</option>
+        </select>
+      </div>
       <div class="card">
-        <div class="meta-box">
-          <div class="meta-title-row">
-            <h2>${escapeHtml(bill.bill_title)}</h2>
-            ${renderAgencyBadge(bill.source_agency)}
-          </div>
-          <div class="meta-grid">
-            <span>ID: <code>${escapeHtml(bill.bill_id)}</code></span>
-            <span>基準期間: <strong>${escapeHtml(bill.reference_period || "-")}</strong></span>
-            <span>提出/公表日: ${escapeHtml(bill.submitted_at || "-")}</span>
-            <span>状態: ${escapeHtml(bill.status || "-")}</span>
-            <span>評価日: ${escapeHtml(bill.evaluated_at || "-")}</span>
-            <span>モデル: ${escapeHtml(bill.model_name || "-")}</span>
-            <span>プロンプト版: ${escapeHtml(bill.prompt_version || "-")}</span>
-            <span>出典URL: ${validUrl
-              ? `<a class="source-link" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(validUrl)} ↗</a>`
-              : "-"}</span>
-          </div>
-        </div>
-
-        <div class="schools-grid">
-          ${(bill.schools || []).map(s => `
-            <div class="school-card">
-              <div class="school-header">
-                <span class="school-name">${escapeHtml(s.school_name)}</span>
-                ${renderBadge(s.signal)}
-              </div>
-              <div class="summary">${escapeHtml(s.summary)}</div>
-              <div>
-                <div class="section-label">前提条件</div>
-                <ul>${(s.key_assumptions || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-              </div>
-              <div>
-                <div class="section-label">期待効果</div>
-                <ul>${(s.expected_effects || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-              </div>
-              <div>
-                <div class="section-label">副作用・リスク</div>
-                <ul>${(s.side_effects_and_risks || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="card sub-box">
-        <h3>足りないデータ（欠損データ一覧）</h3>
-        ${missingAll.length
-          ? `<div class="missing-list"><ul>${missingAll.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>`
-          : `<p style="color:var(--muted); margin:0;">指摘された欠損データはありません。</p>`}
-      </div>
-
-      <div class="card sub-box">
-        <h3>事後検証（答え合わせ）条件</h3>
         <table>
           <thead>
             <tr>
-              <th>学派</th>
-              <th class="center">判定期間</th>
-              <th>確認する指標</th>
-              <th>外れ判定の条件（反証条件）</th>
+              <th>項目名（ID / 提出日）</th>
+              <th class="center">省庁</th>
+              <th class="center">基準期間</th>
+              <th>出典URL</th>
+              <th class="center">状態</th>
+              <th class="center">財政規律</th>
+              <th class="center">需要喚起</th>
+              <th class="center">市場機能</th>
+              <th class="center">分配持続</th>
+              <th class="center">検証期限</th>
+              <th class="center">欠損</th>
             </tr>
           </thead>
-          <tbody>
-            ${(bill.schools || []).map(s => `
-              <tr>
-                <td><strong>${escapeHtml(s.school_name)}</strong></td>
-                <td class="center">${escapeHtml(s.time_horizon_years)}年後</td>
-                <td>${(s.check_indicators || []).map(escapeHtml).join(" / ")}</td>
-                <td>${escapeHtml(s.falsification_condition)}</td>
-              </tr>
-            `).join("")}
+          <tbody id="bill-table-body">
+            <tr><td colspan="11" class="empty">データを読み込み中...</td></tr>
           </tbody>
         </table>
       </div>
-    `;
+    </div>
 
-    document.getElementById("detail-content").innerHTML = html;
-    document.getElementById("list-view").classList.add("hidden");
-    document.getElementById("detail-view").classList.remove("hidden");
-    window.scrollTo(0, 0);
-  }
+    <!-- 詳細画面 -->
+    <div id="detail-view" class="hidden">
+      <button class="btn-back" onclick="showList()">← 一覧に戻る</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
 
-  function showList() {
-    document.getElementById("detail-view").classList.add("hidden");
-    document.getElementById("list-view").classList.remove("hidden");
-  }
+  <script>
+    let BILLS = [];
+    let ACTIVE_TAB = "latest"; // "latest" (v3) | "archive" (v2以前)
 
-  async function loadBills() {
-    const tbody = document.getElementById("bill-table-body");
-    try {
-      const res = await fetch(`./data/bills.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const data = await res.json();
-      BILLS = Array.isArray(data) ? data : [];
-      renderList();
-    } catch (err) {
-      tbody.innerHTML = `
-        <tr>
-          <td colspan="11">
-            <div class="error-box">
-              <code>data/bills.json</code> の読み込みに失敗しました（${escapeHtml(err.message)}）。<br />
-              GitHub Actions が一度実行されて <code>data/bills.json</code> が生成・公開されているか確認してください。
-            </div>
-          </td>
-        </tr>
-      `;
+    const SIGNAL_ICON = { RED: "🔴 RED", YELLOW: "🟡 YELLOW", GREEN: "🟢 GREEN" };
+    const AGENCY_LABEL = { MOF: "MOF（財務省）", METI: "METI（経産省）", BOTH: "BOTH（両省）" };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
-  }
 
-  document.getElementById("search-input").addEventListener("input", renderList);
-  document.getElementById("agency-filter").addEventListener("change", renderList);
-  document.getElementById("status-filter").addEventListener("change", renderList);
+    function safeUrl(url) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.toString();
+        }
+      } catch {}
+      return "";
+    }
 
-  loadBills();
-</script>
+    function isLatestVersion(bill) {
+      const pv = String(bill.prompt_version || "");
+      return pv.startsWith("v3");
+    }
+
+    function setVersionTab(tab) {
+      ACTIVE_TAB = tab === "archive" ? "archive" : "latest";
+      document.getElementById("tab-latest").classList.toggle("active", ACTIVE_TAB === "latest");
+      document.getElementById("tab-archive").classList.toggle("active", ACTIVE_TAB === "archive");
+      renderList();
+    }
+
+    function getMissingAll(bill) {
+      const set = new Set();
+      (bill.schools || []).forEach(s => (s.missing_data || []).forEach(m => set.add(m)));
+      return Array.from(set);
+    }
+
+    function renderBadge(signal) {
+      const safeSignal = ["RED", "YELLOW", "GREEN"].includes(signal) ? signal : "";
+      if (!safeSignal) return `<span>-</span>`;
+      return `<span class="badge ${safeSignal}">${SIGNAL_ICON[safeSignal]}</span>`;
+    }
+
+    function renderAgencyBadge(agency) {
+      const code = ["MOF", "METI", "BOTH"].includes(agency) ? agency : "BOTH";
+      return `<span class="agency-badge ${code}">${escapeHtml(AGENCY_LABEL[code])}</span>`;
+    }
+
+    function renderSourceLink(url) {
+      const valid = safeUrl(url);
+      if (!valid) return `<span style="color:var(--muted);">-</span>`;
+      const shortLabel = valid.replace(/^https?:\/\//, "").slice(0, 32) + (valid.length > 40 ? "…" : "");
+      return `<a class="source-link" href="${escapeHtml(valid)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(shortLabel)} ↗</a>`;
+    }
+
+    function renderList() {
+      const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+      const agency = document.getElementById("agency-filter").value;
+      const status = document.getElementById("status-filter").value;
+      const tbody = document.getElementById("bill-table-body");
+
+      const versionFiltered = BILLS.filter(b =>
+        ACTIVE_TAB === "latest" ? isLatestVersion(b) : !isLatestVersion(b)
+      );
+
+      const latestCount = BILLS.filter(isLatestVersion).length;
+      const archiveCount = BILLS.length - latestCount;
+      document.getElementById("tab-latest").textContent = `最新（v3 / digest経由・${latestCount}件）`;
+      document.getElementById("tab-archive").textContent = `旧アーカイブ（v2系・${archiveCount}件）`;
+
+      const filtered = versionFiltered.filter(b => {
+        const bAgency = b.source_agency || "BOTH";
+        const matchAgency = agency === "all" || bAgency === agency;
+        const matchStatus = status === "all" || b.status === status;
+        const hay = [b.bill_title, b.bill_id, b.reference_period, b.prompt_version, bAgency].join(" ").toLowerCase();
+        const matchText = hay.includes(keyword);
+        return matchAgency && matchStatus && matchText;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="empty">該当するデータがありません。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(bill => {
+        const byId = {};
+        (bill.schools || []).forEach(s => byId[s.school_id] = s.signal);
+        const horizons = (bill.schools || []).map(s => Number(s.time_horizon_years) || 0).filter(n => n > 0);
+        const minHorizon = horizons.length ? Math.min(...horizons) : 0;
+        const baseYear = parseInt((bill.evaluated_at || "").slice(0, 4), 10);
+        const horizonLabel = (baseYear && minHorizon) ? `${baseYear + minHorizon}年〜` : "-";
+        const missingCount = getMissingAll(bill).length;
+        return `
+          <tr onclick="showDetail('${escapeHtml(bill.bill_id)}')">
+            <td>
+              <span class="bill-title">${escapeHtml(bill.bill_title)}</span>
+              <span class="bill-id">${escapeHtml(bill.bill_id)} / ${escapeHtml(bill.submitted_at || "-")}</span>
+            </td>
+            <td class="center">${renderAgencyBadge(bill.source_agency)}</td>
+            <td class="center">${escapeHtml(bill.reference_period || "-")}</td>
+            <td>${renderSourceLink(bill.source_url)}</td>
+            <td class="center">${escapeHtml(bill.status || "-")}</td>
+            <td class="center">${renderBadge(byId.A_fiscal_discipline)}</td>
+            <td class="center">${renderBadge(byId.B_keynesian)}</td>
+            <td class="center">${renderBadge(byId.C_market_reform)}</td>
+            <td class="center">${renderBadge(byId.D_distribution)}</td>
+            <td class="center">${horizonLabel}</td>
+            <td class="center">${missingCount}件</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function showDetail(billId) {
+      const bill = BILLS.find(b => b.bill_id === billId);
+      if (!bill) return;
+      const missingAll = getMissingAll(bill);
+      const validUrl = safeUrl(bill.source_url);
+      const html = `
+        <div class="card">
+          <div class="meta-box">
+            <div class="meta-title-row">
+              <h2>${escapeHtml(bill.bill_title)}</h2>
+              ${renderAgencyBadge(bill.source_agency)}
+            </div>
+            <div class="meta-grid">
+              <span>ID: <code>${escapeHtml(bill.bill_id)}</code></span>
+              <span>基準期間: <strong>${escapeHtml(bill.reference_period || "-")}</strong></span>
+              <span>提出/公表日: ${escapeHtml(bill.submitted_at || "-")}</span>
+              <span>状態: ${escapeHtml(bill.status || "-")}</span>
+              <span>評価日: ${escapeHtml(bill.evaluated_at || "-")}</span>
+              <span>モデル: ${escapeHtml(bill.model_name || "-")}</span>
+              <span>プロンプト版: ${escapeHtml(bill.prompt_version || "-")}</span>
+              <span>出典URL: ${validUrl ? `<a class="source-link" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(validUrl)} ↗</a>` : "-"}</span>
+            </div>
+          </div>
+          <div class="schools-grid">
+            ${(bill.schools || []).map(s => `
+              <div class="school-card">
+                <div class="school-header">
+                  <span class="school-name">${escapeHtml(s.school_name)}</span>
+                  ${renderBadge(s.signal)}
+                </div>
+                <div class="summary">${escapeHtml(s.summary)}</div>
+                <div>
+                  <div class="section-label">前提条件</div>
+                  <ul>${(s.key_assumptions || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                </div>
+                <div>
+                  <div class="section-label">期待効果</div>
+                  <ul>${(s.expected_effects || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                </div>
+                <div>
+                  <div class="section-label">副作用・リスク</div>
+                  <ul>${(s.side_effects_and_risks || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="card sub-box">
+          <h3>足りないデータ（欠損データ一覧）</h3>
+          ${missingAll.length ? `<div class="missing-list"><ul>${missingAll.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>` : `<p style="color:var(--muted); margin:0;">指摘された欠損データはありません。</p>`}
+        </div>
+        <div class="card sub-box">
+          <h3>事後検証（答え合わせ）条件</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>学派</th>
+                <th class="center">判定期間</th>
+                <th>確認する指標</th>
+                <th>外れ判定の条件（反証条件）</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(bill.schools || []).map(s => `
+                <tr>
+                  <td><strong>${escapeHtml(s.school_name)}</strong></td>
+                  <td class="center">${escapeHtml(s.time_horizon_years)}年後</td>
+                  <td>${(s.check_indicators || []).map(escapeHtml).join(" / ")}</td>
+                  <td>${escapeHtml(s.falsification_condition)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById("detail-content").innerHTML = html;
+      document.getElementById("list-view").classList.add("hidden");
+      document.getElementById("detail-view").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function showList() {
+      document.getElementById("detail-view").classList.add("hidden");
+      document.getElementById("list-view").classList.remove("hidden");
+    }
+
+    async function loadBills() {
+      const tbody = document.getElementById("bill-table-body");
+      try {
+        const res = await fetch(`./data/bills.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        BILLS = Array.isArray(data) ? data : [];
+        renderList();
+      } catch (err) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11">
+              <div class="error-box">
+                <code>data/bills.json</code> の読み込みに失敗しました（${escapeHtml(err.message)}）。<br />
+                GitHub Actions が一度実行されて <code>data/bills.json</code> が生成・公開されているか確認してください。
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderList);
+    document.getElementById("agency-filter").addEventListener("change", renderList);
+    document.getElementById("status-filter").addEventListener("change", renderList);
+    loadBills();
+  </script>
 </body>
 </html>
