@@ -5,7 +5,7 @@ const API_KEY = process.env.GEMINI_API_KEY;
 const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
 const QUEUE_PATH = path.join(DATA_DIR, "queue.json");
-const MODEL_NAME = "gemini-3.5-flash-lite";
+const MODEL_NAME = "gemini-4-carbon";
 const PROMPT_VERSION = "v2.1-ministry-auto";
 
 const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
