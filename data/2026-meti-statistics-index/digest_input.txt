@@ -1,4 +1,4 @@
-自動抽出（2026-12-24） | 見出し: 統計 / 新着情報 統計の公表 / その他のお知らせ / 研究・分析レポート
+自動抽出（2026-12-24 / 4ページ） | 見出し: 統計 / 新着情報 統計の公表 / その他のお知らせ / 研究・分析レポート
 既知の欠損候補: [別PDF/表あり] HTML入口外の確定数値・別表 / [未公表/未定] 財源・前提条件の注記
 見出し: 統計 / 新着情報 統計の公表 / その他のお知らせ / 研究・分析レポート / 主要統計 / 調査にご協力いただいている方へ
-参照リンク: 第3次産業活動指数(10月分) (https://www.meti.go.jp/statistics/tyo/sanzi/result-1.html) / 商業動態統計確報(10月分) (https://www.meti.go.jp/statistics/tyo/syoudou/result/kakuho_2.html) / 経済産業省生産動態統計 時系列表(61ヶ月) (https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html#menu2) / 製造工業生産能力・稼働率指数(10月分) (https://www.meti.go.jp/statistics/tyo/iip/result-1.html) / 経済産業省生産動態統計確報(10月分) (https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html) / 製造工業生産予測指数(11月調査) (https://www.meti.go.jp/statistics/tyo/yosoku/result-1.html)
+参照リンク: 第3次産業活動指数(10月分) (https://www.meti.go.jp/statistics/tyo/sanzi/result-1.html) / 商業動態統計確報(10月分) (https://www.meti.go.jp/statistics/tyo/syoudou/result/kakuho_2.html) / 経済産業省生産動態統計 時系列表(61ヶ月) (https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html) / 製造工業生産能力・稼働率指数(10月分) (https://www.meti.go.jp/statistics/tyo/iip/result-1.html) / 製造工業生産予測指数(11月調査) (https://www.meti.go.jp/statistics/tyo/yosoku/result-1.html) / 鉱工業出荷内訳表・総供給表(10月分) (https://www.meti.go.jp/statistics/tyo/utiwake/b2020_result-2.html)
