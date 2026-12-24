@@ -2,14 +2,14 @@ name: Update Probability Chamber Bills
 
 on:
   schedule:
-    # 毎月1日 12:00 JST（03:00 UTC）
-    - cron: "0 3 1 * *"
+    # 毎年 4月・10月の1日 12:00 JST（03:00 UTC）
+    - cron: "0 3 1 4,10 *"
   workflow_dispatch:
 
 permissions:
-  contents: write # JSONのコミット用
-  pages: write    # GitHub Pagesデプロイ用
-  id-token: write # OIDC認証用
+  contents: write      # JSONのコミット用
+  pages: write         # GitHub Pagesデプロイ用
+  id-token: write      # OIDC認証用
 
 concurrency:
   group: "pages-bills-update"
@@ -31,7 +31,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update-bills.mjs
-        # 未評価法案の差分抽出 → 4学派JSON生成 → data/bills.json 更新を行う想定
 
       - name: Commit generated JSON archives
         run: |
@@ -51,7 +50,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "." # index.html と data/ を公開（必要に応じて dist/ などに変更）
+          path: "."
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
