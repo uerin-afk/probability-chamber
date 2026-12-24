@@ -30,7 +30,9 @@ jobs:
       - name: Fetch bills, evaluate with 4 schools, and write JSON
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/update-bills.mjs
+        run: |
+          rm -f data/bills.json
+          node scripts/update-bills.mjs
 
       - name: Commit generated JSON archives
         run: |
