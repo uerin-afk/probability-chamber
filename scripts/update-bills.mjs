@@ -6,7 +6,7 @@ const DATA_DIR = path.resolve("data");
 const BILLS_JSON_PATH = path.join(DATA_DIR, "bills.json");
 const QUEUE_PATH = path.join(DATA_DIR, "queue.json");
 const MODEL_NAME = "gemini-4-carbon";
-const PROMPT_VERSION = "v2.1-ministry-auto";
+const PROMPT_VERSION = "v2.2-ministry-auto";
 const ALLOWED_AGENCIES = new Set(["MOF", "METI", "BOTH"]);
 
 const MINISTRY_SOURCES = [
@@ -170,7 +170,7 @@ async function fetchSourceExcerpt(sourceUrl) {
     const text = contentType.includes("html")
       ? stripHtmlToText(raw)
       : raw.replace(/\s+/g, " ").trim();
-    return text.slice(0, 4000);
+    return text.slice(0, 15000);
   } catch (err) {
     return `[URL取得エラー: ${err.message}]`;
   }
@@ -296,7 +296,7 @@ ${SYSTEM_PROMPT}
 - 提出/公表日: ${item.submitted_at || today}
 - ステータス: ${item.status || "審議中"}
 - 補足メモ: ${item.summary_note || ""}
-- 取得抜粋（最大4000文字）: ${excerpt || "なし"}
+- 取得抜粋（最大15000文字）: ${excerpt || "なし"}
 `.trim();
 
   const res = await fetchWithRetry(endpoint, {
