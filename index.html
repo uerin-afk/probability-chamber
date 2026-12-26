@@ -349,11 +349,24 @@
     }
 
     function showDetail(billId) {
-      const bill = BILLS.find(b => b.bill_id === billId);
-      if (!bill) return;
-      const missingAll = getMissingAll(bill);
-      const validUrl = safeUrl(bill.source_url);
-      const html = `
+  const bill = BILLS.find(b => b.bill_id === billId);
+  if (!bill) return;
+  const missingAll = getMissingAll(bill);
+
+  // source_urls（配列）があれば使い、無ければ単体の source_url を使う
+  const rawUrls = Array.isArray(bill.source_urls) && bill.source_urls.length > 0
+    ? bill.source_urls
+    : (bill.source_url ? [bill.source_url] : []);
+  const validUrls = rawUrls.map(safeUrl).filter(Boolean);
+  const sourceUrlsHtml = validUrls.length > 0
+    ? validUrls
+        .map((url, idx) =>
+          `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${validUrls.length > 1 ? `資料${idx + 1}` : escapeHtml(url)} ↗</a>`
+        )
+        .join(" / ")
+    : "-";
+
+  const html = `
         <div class="card">
           <div class="meta-box">
             <div class="meta-title-row">
@@ -368,7 +381,7 @@
               <span>評価日: ${escapeHtml(bill.evaluated_at || "-")}</span>
               <span>モデル: ${escapeHtml(bill.model_name || "-")}</span>
               <span>プロンプト版: ${escapeHtml(bill.prompt_version || "-")}</span>
-              <span>出典URL: ${validUrl ? `<a class="source-link" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(validUrl)} ↗</a>` : "-"}</span>
+              <span>出典URL: ${sourceUrlsHtml}</span>
             </div>
           </div>
           <div class="schools-grid">
